@@ -1,5 +1,6 @@
 """Local, event-driven Scooby.Debug console."""
 
+import base64
 import json
 import os
 import re
@@ -17,10 +18,21 @@ CONTROLLER = ROOT / "factory/controller.py"
 RUNS = Path(os.environ.get("SCOOBY_RUNS", ROOT / "runs")).resolve()
 DASH = "–"
 CREW = {
-    "fred": "Coordinates", "phantom": "Describes the case",
-    "shaggy": "Runs the tests", "velma": "Finds the cause",
-    "daphne": "Writes the patch", "scooby": "Reviews the evidence",
+    "fred": "team lead: plans and delegates",
+    "phantom": "case presenter: describes the fault",
+    "shaggy": "tester: reproduces it and runs the checks",
+    "velma": "investigator: finds the root cause",
+    "daphne": "developer: fixes the code",
+    "scooby": "evidence reviewer: may object, cannot approve",
 }
+
+ASSETS = ROOT / "factory/dashboard_assets"
+
+
+def artwork(name):
+    encoded = base64.b64encode((ASSETS / f"{name}.svg").read_bytes()).decode()
+    alt = "Scooby-Doo" if name == "logo" else ""
+    return f'<img alt="{alt}" src="data:image/svg+xml;base64,{encoded}">'
 
 
 def show(value):
@@ -76,16 +88,19 @@ def verdict(before, after, gate, sample):
             if summary == f"VERDICT: {value}" and (value != "PASS" or gate["status"] == "pass"):
                 return value, "Recorded sample gate. Hash evidence is unavailable."
         return DASH, "Waiting for the recorded sample gate."
-    if RUNS != ROOT / "runs":
-        return "UNKNOWN", "The verifier requires the project runs directory."
+    if RUNS.name != "runs":
+        return "UNKNOWN", "The verifier requires a runs directory."
+    # Load only this checkout's verifier, even for a read-only sibling run.
     check = subprocess.run(
-        [sys.executable, "-B", "scripts/verdict.py", "--before", before["run_id"],
-         "--after", after["run_id"]], cwd=ROOT, capture_output=True, text=True,
+        [sys.executable, "-B", "-c",
+         "import json, sys; from scripts.evidence import evaluate; "
+         "print(json.dumps(evaluate(*sys.argv[1:])))",
+         str(RUNS.parent), before["run_id"], after["run_id"]],
+        cwd=ROOT, capture_output=True, text=True,
     )
-    if check.returncode in (0, 1, 2) and check.stdout.startswith("VERDICT: "):
-        value, _, reason = check.stdout.partition("\nREASON: ")
-        return value.removeprefix("VERDICT: "), reason.strip()
-    return "UNKNOWN", "The evidence check could not finish."
+    if check.returncode:
+        return "UNKNOWN", "The evidence check could not finish."
+    return json.loads(check.stdout)
 
 
 def merge_commit(event):
@@ -157,53 +172,63 @@ def color(status):
     return "dim" if status in (None, DASH, "IDLE", "pending") else "ghost"
 
 
-def crew(events):
-    latest = {e["agent"]: e["status"] for e in events}
-    rows = []
+QUESTIONS = {
+    "repeat_operation": "Can the same payment go through twice?",
+    "deposit": "Does the deposit reach the right account?",
+    "withdrawal": "Does a withdrawal deduct the right amount?",
+    "transfer": "Does the transfer move the right amount?",
+    "invalid_amount": "Does the bank reject invalid amounts?",
+    "insufficient_funds": "Can you spend more than you have?",
+    "unknown_account": "What happens if an account is missing?",
+    "history_consistency": "Does the transaction history match the balance?",
+}
+
+ACTIONS = {
+    "select": "Selecting a case", "describe": "Explaining the problem",
+    "before": "Reproducing the problem", "diagnose": "Finding the cause",
+    "patch": "Fixing the code", "after": "Testing the fix",
+    "review": "Reviewing the evidence", "gate": "Checking the evidence",
+    "merge": "Checking the full test suite", "publish": "Publishing the repair",
+}
+
+
+def story(case, last, value, after):
+    category = re.sub(r"-[0-9]+$", "", case or "")
+    question = QUESTIONS.get(category, (case or "Ready to investigate").replace("_", " ").capitalize())
+    if last.get("status") == "running":
+        return question, ACTIONS.get(last["stage"], last.get("summary"))
+    if last.get("status") in ("blocked", "stopped", "fail") and last.get("stage") != "before":
+        return question, last.get("summary")
+    if value == "PASS":
+        if category == "repeat_operation":
+            return question, "The team fixed a bug that could process the same payment twice."
+        return question, "The team reproduced the problem and the fix passed the checks."
+    if after.get("outcome") == "fail":
+        return question, "The fix still fails the checks."
+    return question, ACTIONS.get(last.get("stage"), "")
+
+
+def crew(last):
+    members = []
     for agent, role in CREW.items():
-        status = latest.get(agent)
-        tone = "ghost" if agent == "phantom" else ""
-        rows.append(f'<li><span class="{tone}">{agent.title()}</span>'
-                    f'<span class="{color(status)}">{show(status)}</span><small>{role}</small></li>')
-    return "".join(rows)
-
-
-def timeline(events):
-    rows = []
-    for event in events[-8:]:
-        try:
-            elapsed = datetime.fromisoformat(event["timestamp"]) - datetime.fromisoformat(events[0]["timestamp"])
-            minutes, seconds = divmod(int(elapsed.total_seconds()), 60)
-            stamp = f"{minutes:02}:{seconds:02}"
-        except (TypeError, ValueError):
-            stamp = DASH
-        name = event["stage"] if event["agent"] == "controller" else event["agent"]
-        tone = "ghost" if name == "phantom" else ""
-        rows.append(f'<li><span class="mono">{stamp}</span><span class="{tone}">{show(name.title())}</span>'
-                    f'<span class="{color(event["status"])}" title="{show(event.get("summary"))}">'
-                    f'{show(event.get("summary"))}</span></li>')
-    return "".join(rows) or "<li>–</li>"
+        active = last.get("agent") == agent and last.get("status") == "running"
+        label = role.split(":")[0].capitalize()
+        members.append(f'<div class="person{" active" if active else ""}" title="{show(role)}">'
+                       f'{artwork(agent)}<b>{agent.title()}</b><small>{label}</small></div>')
+    return "".join(members)
 
 
 def proof(title, report):
-    passed, failed, _ = counts(report)
-    outcome = report.get("outcome", DASH)
-    return (f'<div>{title}<strong class="{color(outcome)}">{show(outcome).upper()}</strong>'
-            f'<span class="dim">{show(passed)} passed, {show(failed)} failed<br>'
-            f'exit code {show(report.get("exit_code"))}</span></div>')
-
-
-def diff(after):
-    if not after:
-        return DASH
-    path = RUNS / after["run_id"] / "candidate.diff"
-    lines = []
-    if not path.is_symlink():
-        for line in read(path).splitlines():
-            tone = "dim" if line.startswith(("---", "+++", "@@", "diff ", "index ")) else {
-                "+": "ok", "-": "bad"}.get(line[:1], "")
-            lines.append(f'<span class="{tone}">{escape(line)}</span>')
-    return "\n".join(lines) or DASH
+    passed, failed, total = counts(report)
+    outcome = report.get("outcome")
+    line = DASH
+    if outcome == "pass" and total and passed == total:
+        line = "All checks passed"
+    elif failed:
+        line = "1 check failed" if failed == 1 else f"{failed} checks failed"
+    elif outcome:
+        line = show(outcome.capitalize())
+    return f'<div><span>{title}</span><b class="{color(outcome)}">{line}</b></div>'
 
 
 def suite_score(folder, phase):
@@ -268,27 +293,28 @@ def worker():
     return Lock(), {}
 
 
-def controls(case, status, finished, sample):
+def controls(status, finished, sample):
     lock, jobs = worker()
     with lock:
         active = "child" in jobs and jobs["child"].poll() is None
     if sample:
         st.html('<div class="sample">SAMPLE DATA</div>')
-    header, seed_box, count_box, start, stop = st.columns([8, 1.7, 1.6, 1, 1], vertical_alignment="center")
-    recorded = "RECORDED RUN" if finished and not active else ""
-    header.html(f'''<div class="brand"><b>SCOOBY<span class="ok">.</span>DEBUG</b>
-        <span class="dim">CASE {show(case)} &nbsp; v0.1</span>
-        <span>{recorded}</span><strong class="{color(status)}">{status}</strong></div>''')
     local = RUNS == ROOT / "runs" and not sample
-    seed = seed_box.number_input("Seed", min_value=0, value=0, label_visibility="collapsed",
-                                 key="seed", disabled=not local)
-    count = count_box.number_input("Count", min_value=1, max_value=3, value=1,
-                                   key="count", label_visibility="collapsed", disabled=not local)
-    blocked = not local or not CONTROLLER.is_file() or active or (RUNS / "STOP").exists()
-    hint = "Launch the local controller with the selected seed"
+    header = st
+    if local:
+        header, seed_box, count_box, start, stop = st.columns([8, 1.7, 1.6, 1, 1], vertical_alignment="center")
+    recorded = "Recorded run" if finished and not active else ""
+    header.html(f'''<div class="brand">{artwork("logo")}<b>DEBUG</b>
+
+        <span class="record">{recorded.upper()}</span><strong class="{color(status)}">{status}</strong></div>''')
     if not local:
-        hint = "Read-only data folder"
-    elif not CONTROLLER.is_file():
+        return
+    seed = seed_box.number_input("Seed", min_value=0, value=0, key="seed", label_visibility="collapsed")
+    count = count_box.number_input("Count", min_value=1, max_value=3, value=1,
+                                   key="count", label_visibility="collapsed")
+    blocked = not CONTROLLER.is_file() or active or (RUNS / "STOP").exists()
+    hint = "Launch the local controller with the selected seed"
+    if not CONTROLLER.is_file():
         hint = "Local controller is unavailable"
     elif (RUNS / "STOP").exists():
         hint = "A stop request is pending"
@@ -301,11 +327,11 @@ def controls(case, status, finished, sample):
                     cwd=ROOT, stdin=subprocess.DEVNULL, start_new_session=True)
         st.rerun()
     if stop.button("STOP", key="stop", width="stretch",
-                   disabled=not local or not (active or (case and not finished))):
+                   disabled=not (active or (status != "IDLE" and not finished))):
         RUNS.mkdir(exist_ok=True)
         (RUNS / "STOP").touch()
         st.rerun()
-    if local and (RUNS / "STOP").exists():
+    if (RUNS / "STOP").exists():
         st.caption("STOP requested")
 
 
@@ -323,40 +349,35 @@ def dashboard():
     commit = merge_commit(stages.get("merge", {}))
     deployed = stages.get("deploy", {}).get("status") == "pass"
     status, finished = state(last, value, commit, deployed)
-    controls(case, status, finished, sample)
+    controls(status, finished, sample)
 
     progress, merged = suite_progress(events, cases)
     stats = [
-        (progress, "Full suite · tests passed"),
+        (progress, "Bank tests passed"),
         (merged if events else DASH, "Repairs merged"),
         (minutes_elapsed(events), "Minutes elapsed"),
     ]
-    strip = "".join(f'<div class="panel"><span>{label}</span><b>{n}</b></div>' for n, label in stats)
-    release = [
-        ("Candidate", (after or before).get("candidate")),
-        ("Commit", commit),
-        ("Merged", "MERGED" if commit else None),
-        ("Deployed", "DEPLOYED" if deployed else None),
-    ]
-    evidence = "".join(f'<dt>{label}</dt><dd class="mono">{show(data)}</dd>' for label, data in release)
+    density = "long" if len(progress) > 21 else "medium" if len(progress) > 17 else ""
+    strip = "".join(
+        f'<div class="panel"><span>{label}</span><b>{n}</b>'
+        f'{artwork("machine") if i == 0 else ""}</div>'
+        for i, (n, label) in enumerate(stats)
+    )
+    question, explanation = story(case, last, value, after)
+    verdict_label = {"PASS": "Fix verified", "FAIL": "Fix rejected", "UNKNOWN": "Unconfirmed"}.get(value, DASH)
     st.html(f'''<div class="board">
-      <section class="stats" aria-label="Totals">{strip}</section>
-      <section class="mid">
-        <div class="panel"><h2>The crew</h2><ul class="crew">{crew(events)}</ul></div>
-        <div class="panel"><h2>Incident timeline</h2><ol class="time">{timeline(events)}</ol></div>
-        <div class="panel"><h2>Independent checks</h2>
-          <div class="proof">{proof("Before", before)}{proof("After", after)}</div>
-          <div class="verdict {color(value)}"><strong>VERDICT: {show(value)}</strong>
-          <div>{show(reason)}</div></div>
-        </div>
+      <section class="story"><h1>{show(question)}</h1><div>{show(explanation) if explanation else ""}</div></section>
+      <section class="stats {density}" aria-label="Totals">{strip}</section>
+      <section class="comparison">
+        {proof("Before the fix", before)}
+        {proof("After the fix", after)}
+        <div title="{show(reason)}"><span>Controller · independent check</span>
+        <b class="{color(value)}">{verdict_label}</b></div>
       </section>
-      <section class="bottom">
-        <div class="panel"><h2>Actual diff</h2><pre>{diff(after)}</pre></div>
-        <div class="panel"><h2>Release evidence</h2><dl>{evidence}</dl></div>
-      </section>
+      <section class="squad"><h2>Scooby Squad · AI debugging team</h2><div class="crew">{crew(last)}</div></section>
     </div>''')
 
 
 st.set_page_config(page_title="Scooby.Debug", layout="wide")
-st.html(ROOT / "factory/dashboard_assets/dashboard.css")
+st.html(ASSETS / "dashboard.css")
 dashboard()

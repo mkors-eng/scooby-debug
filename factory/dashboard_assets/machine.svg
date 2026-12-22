@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 120">
+<defs><g id="flower" fill="#ff7626">
+<path d="M0 -13C-29 -52 27 -51 13 -11C56 -36 53 19 16 6C44 44 -9 51 0 14C-23 55 -52 9 -15 4C-61 -8 -24 -46 0 -13"/>
+<circle r="10" fill="#ffe348"/></g></defs>
+<path fill="#b6e743" d="M0 119C108 102 138 30 257 60S413 98 530 8V120H0Z"/>
+<path fill="#193337" d="M160 120Q250 69 368 101T530 69V120Z"/>
+<use href="#flower" transform="translate(337 62) rotate(-16) scale(1.15)"/>
+<use href="#flower" transform="translate(447 28) rotate(24) scale(.65)"/>
+<use href="#flower" transform="translate(203 88) rotate(34) scale(.48)"/>
+</svg>
