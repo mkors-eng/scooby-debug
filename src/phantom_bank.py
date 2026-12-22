@@ -31,6 +31,8 @@ class Bank:
 
     def withdraw(self, operation_id, account, amount_cents):
         self._require_positive(amount_cents)
+        if amount_cents > self._balances[account]:
+            raise ValueError("insufficient funds")
         self._balances[account] -= amount_cents
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
@@ -38,6 +40,8 @@ class Bank:
         self._require_positive(amount_cents)
         if destination not in self._balances:
             raise ValueError("unknown destination account")
+        if amount_cents > self._balances[source]:
+            raise ValueError("insufficient funds")
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
