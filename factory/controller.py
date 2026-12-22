@@ -296,7 +296,9 @@ class Controller:
             status = "fail" if failed else "pass"
             if agent == "scooby" and not failed:
                 status = "pass" if "VERDICT: PASS" in text else "fail" if "VERDICT: FAIL" in text else "blocked"
-            self.event(agent, stage, status, text or "No report")
+            for noise in (f"{ROOT}/", "**", "`"):  # keep local paths and Markdown off the dashboard
+                text = text.replace(noise, "")
+            self.event(agent, stage, status, text[:160] or "No report")
 
     def report(self, row):
         self.reported.add(row["run_id"])
