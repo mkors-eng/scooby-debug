@@ -36,6 +36,8 @@ class Bank:
 
     def transfer(self, operation_id, source, destination, amount_cents):
         self._require_positive(amount_cents)
+        if destination not in self._balances:
+            raise ValueError("unknown destination account")
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
