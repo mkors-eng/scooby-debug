@@ -1,7 +1,7 @@
 # 7. Islo Line: paste into the Islo chat with the Factory "Mystery Inc." selected
 Create a Machine and a Line in this Factory. Show me the plan first, then build it.
 
-Machine "scooby": repository mkors-eng/scooby-debug, branch prep/bank-baseline, level Build, size Small, Python 3.12 or later with pytest.
+Machine "scooby": repository mkors-eng/scooby-debug, branch prep/bank-baseline, level Build, size Small, Python 3.11 or later with pytest.
 
 Create the branch release/islo from prep/bank-baseline. The Line works only against release/islo. Never push to main, prep/bank-baseline or release/demo.
 

@@ -40,7 +40,8 @@ def unpack(commit, path, target):
     with tarfile.open(fileobj=io.BytesIO(git("archive", commit, path, text=False))) as archive:
         if any(not (member.isfile() or member.isdir()) for member in archive):
             finish("UNKNOWN", f"{path} contains a link")
-        archive.extractall(target, filter="data")
+        # Links were refused above. Early Python 3.11 releases have no extraction filters.
+        archive.extractall(target, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
 
 
 def suite(trusted, source, name):
