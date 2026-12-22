@@ -19,6 +19,7 @@ import os
 import signal
 import subprocess
 import sys
+import textwrap
 import time
 from pathlib import Path
 
@@ -195,6 +196,9 @@ class Controller:
             child.poll()
             self.kill_note = (f"{len(tracker.seen)} processes tracked, {len(survivors)} alive "
                               f"after {time.monotonic() - started:.1f} s")
+            while on_line and self.calls:  # agents that were still working when the processes ended
+                agent, stage = self.calls.pop(next(iter(self.calls)))
+                self.event(agent, stage, "stopped", "Ended before finishing")
             if survivors:
                 raise Refused(f"processes survived SIGKILL: {sorted(survivors)}")
 
@@ -299,7 +303,7 @@ class Controller:
                 status = "pass" if "VERDICT: PASS" in text else "fail" if "VERDICT: FAIL" in text else "blocked"
             for noise in (f"{ROOT}/", "**", "`"):  # keep local paths and Markdown off the dashboard
                 text = text.replace(noise, "")
-            self.event(agent, stage, status, text[:160] or "No report")
+            self.event(agent, stage, status, textwrap.shorten(text, 60, placeholder="...") or "No report")
 
     def report(self, row):
         self.reported.add(row["run_id"])

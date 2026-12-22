@@ -199,6 +199,8 @@ def main(group):
                 took = time.monotonic() - began
                 check(f"{title}: exit 4 within 10 s", process.returncode == 4 and took < 10, (took, output))
                 check(f"{title}: stop event", last(events()) == ("stop", "stopped"), output)
+                check(f"{title}: agent not left running",
+                      [r["status"] for r in events() if r["agent"] == "velma"] == ["running", "stopped"], output)
                 check(f"{title}: nothing merged, no process left", git("rev-parse", "HEAD") == start and not leftovers(), leftovers())
 
             # STOP while pytest is really running, in its own session.
