@@ -33,6 +33,7 @@
   "history_consistency-16",
   "insufficient_funds-04",
   "invalid_amount-03",
+  "repeat_operation-09",
   "transfer-01",
   "transfer-02",
   "transfer-03",
