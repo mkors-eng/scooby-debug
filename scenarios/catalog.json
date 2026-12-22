@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "deposit-01",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 52948,
+      "B": 21487
+    },
+    "amount_cents": 45266,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-01",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-02",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 18966,
+      "B": 49091
+    },
+    "amount_cents": 1159,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-02",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-03",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 32617,
+      "B": 88670
+    },
+    "amount_cents": 2592,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-03",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-04",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 10973,
+      "B": 48499
+    },
+    "amount_cents": 1855,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-04",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-05",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 62829,
+      "B": 62822
+    },
+    "amount_cents": 56731,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-05",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-06",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 18110,
+      "B": 32983
+    },
+    "amount_cents": 5725,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-06",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-07",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 89345,
+      "B": 29513
+    },
+    "amount_cents": 80455,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-07",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-08",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 7800,
+      "B": 24855
+    },
+    "amount_cents": 6192,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-08",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-09",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 73700,
+      "B": 69126
+    },
+    "amount_cents": 12477,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-09",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-10",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 22100,
+      "B": 28045
+    },
+    "amount_cents": 1870,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-10",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-11",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 25574,
+      "B": 83526
+    },
+    "amount_cents": 17809,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-11",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-12",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 51742,
+      "B": 10749
+    },
+    "amount_cents": 19350,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-12",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-13",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 14665,
+      "B": 21051
+    },
+    "amount_cents": 8248,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-13",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-14",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 34531,
+      "B": 7116
+    },
+    "amount_cents": 5783,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-14",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-15",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 96551,
+      "B": 66615
+    },
+    "amount_cents": 51186,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-15",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "deposit-16",
+    "category": "deposit",
+    "initial_cents": {
+      "A": 40382,
+      "B": 95802
+    },
+    "amount_cents": 27839,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-deposit-16",
+    "expectation": "credit_exactly_once"
+  },
+  {
+    "id": "withdrawal-01",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 77974,
+      "B": 10333
+    },
+    "amount_cents": 26779,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-01",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-02",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 96882,
+      "B": 51056
+    },
+    "amount_cents": 81287,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-02",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-03",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 4463,
+      "B": 18017
+    },
+    "amount_cents": 1291,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-03",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-04",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 95324,
+      "B": 72951
+    },
+    "amount_cents": 65133,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-04",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-05",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 5038,
+      "B": 5708
+    },
+    "amount_cents": 1282,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-05",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-06",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 39171,
+      "B": 44262
+    },
+    "amount_cents": 15649,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-06",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-07",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 79637,
+      "B": 98046
+    },
+    "amount_cents": 4100,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-07",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-08",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 2252,
+      "B": 76351
+    },
+    "amount_cents": 1679,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-08",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-09",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 40673,
+      "B": 87339
+    },
+    "amount_cents": 5678,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-09",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-10",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 23560,
+      "B": 88598
+    },
+    "amount_cents": 2822,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-10",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-11",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 58534,
+      "B": 50194
+    },
+    "amount_cents": 12320,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-11",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-12",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 77633,
+      "B": 19135
+    },
+    "amount_cents": 40695,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-12",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-13",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 60677,
+      "B": 97320
+    },
+    "amount_cents": 13759,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-13",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-14",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 28667,
+      "B": 78742
+    },
+    "amount_cents": 7610,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-14",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-15",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 60686,
+      "B": 43152
+    },
+    "amount_cents": 20653,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-15",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "withdrawal-16",
+    "category": "withdrawal",
+    "initial_cents": {
+      "A": 9465,
+      "B": 18969
+    },
+    "amount_cents": 3925,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-withdrawal-16",
+    "expectation": "debit_exactly_once"
+  },
+  {
+    "id": "transfer-01",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 83155,
+      "B": 83783
+    },
+    "amount_cents": 56511,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-01",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-02",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 17812,
+      "B": 34892
+    },
+    "amount_cents": 15720,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-02",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-03",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 25258,
+      "B": 14051
+    },
+    "amount_cents": 10079,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-03",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-04",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 79679,
+      "B": 39866
+    },
+    "amount_cents": 21296,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-04",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-05",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 55362,
+      "B": 28496
+    },
+    "amount_cents": 24398,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-05",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-06",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 19375,
+      "B": 43429
+    },
+    "amount_cents": 7629,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-06",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-07",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 53781,
+      "B": 68462
+    },
+    "amount_cents": 47254,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-07",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-08",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 99612,
+      "B": 41437
+    },
+    "amount_cents": 81817,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-08",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-09",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 84192,
+      "B": 37663
+    },
+    "amount_cents": 26396,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-09",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-10",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 55476,
+      "B": 28321
+    },
+    "amount_cents": 13954,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-10",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-11",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 73617,
+      "B": 15662
+    },
+    "amount_cents": 21288,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-11",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-12",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 69304,
+      "B": 78224
+    },
+    "amount_cents": 55144,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-12",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-13",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 95133,
+      "B": 33181
+    },
+    "amount_cents": 89732,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-13",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-14",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 39061,
+      "B": 90479
+    },
+    "amount_cents": 27701,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-14",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-15",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 90840,
+      "B": 92351
+    },
+    "amount_cents": 83304,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-15",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "transfer-16",
+    "category": "transfer",
+    "initial_cents": {
+      "A": 85528,
+      "B": 12075
+    },
+    "amount_cents": 40871,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-transfer-16",
+    "expectation": "conserve_total"
+  },
+  {
+    "id": "insufficient_funds-01",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 53934,
+      "B": 80405
+    },
+    "amount_cents": 53997,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-01",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-02",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 26438,
+      "B": 15439
+    },
+    "amount_cents": 26523,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-02",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-03",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 81698,
+      "B": 3339
+    },
+    "amount_cents": 81740,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-03",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-04",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 71393,
+      "B": 99046
+    },
+    "amount_cents": 71430,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-04",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-05",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 7858,
+      "B": 47640
+    },
+    "amount_cents": 7880,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-05",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-06",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 79125,
+      "B": 18653
+    },
+    "amount_cents": 79170,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-06",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-07",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 40212,
+      "B": 67410
+    },
+    "amount_cents": 40269,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-07",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-08",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 67017,
+      "B": 46874
+    },
+    "amount_cents": 67045,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-08",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-09",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 61375,
+      "B": 40137
+    },
+    "amount_cents": 61463,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-09",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-10",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 18623,
+      "B": 74789
+    },
+    "amount_cents": 18693,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-10",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-11",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 45524,
+      "B": 23384
+    },
+    "amount_cents": 45526,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-11",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-12",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 60435,
+      "B": 22149
+    },
+    "amount_cents": 60510,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-12",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-13",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 51056,
+      "B": 94513
+    },
+    "amount_cents": 51073,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-13",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-14",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 9704,
+      "B": 77289
+    },
+    "amount_cents": 9774,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-14",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-15",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 85381,
+      "B": 90965
+    },
+    "amount_cents": 85411,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-15",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "insufficient_funds-16",
+    "category": "insufficient_funds",
+    "initial_cents": {
+      "A": 69459,
+      "B": 983
+    },
+    "amount_cents": 69484,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-insufficient_funds-16",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-01",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 36897,
+      "B": 18572
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-01",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-02",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 91436,
+      "B": 91684
+    },
+    "amount_cents": -29,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-02",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-03",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 71661,
+      "B": 60110
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-03",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-04",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 12061,
+      "B": 55226
+    },
+    "amount_cents": -40,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-04",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-05",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 87975,
+      "B": 15104
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-05",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-06",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 43443,
+      "B": 3262
+    },
+    "amount_cents": -28,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-06",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-07",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 29183,
+      "B": 70306
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-07",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-08",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 84243,
+      "B": 48969
+    },
+    "amount_cents": -3,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-08",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-09",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 46230,
+      "B": 64719
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-09",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-10",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 87245,
+      "B": 18207
+    },
+    "amount_cents": -98,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-10",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-11",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 30369,
+      "B": 94929
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-11",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-12",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 83853,
+      "B": 19247
+    },
+    "amount_cents": -62,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-12",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-13",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 95571,
+      "B": 55020
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-13",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-14",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 18223,
+      "B": 55308
+    },
+    "amount_cents": -73,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-14",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-15",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 30788,
+      "B": 51462
+    },
+    "amount_cents": 0,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-15",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "invalid_amount-16",
+    "category": "invalid_amount",
+    "initial_cents": {
+      "A": 54236,
+      "B": 20649
+    },
+    "amount_cents": -61,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-invalid_amount-16",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-01",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 69638,
+      "B": 53657
+    },
+    "amount_cents": 56268,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-01",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-02",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 47529,
+      "B": 55402
+    },
+    "amount_cents": 37831,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-02",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-03",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 62151,
+      "B": 75923
+    },
+    "amount_cents": 29542,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-03",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-04",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 51513,
+      "B": 38411
+    },
+    "amount_cents": 9824,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-04",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-05",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 18420,
+      "B": 15804
+    },
+    "amount_cents": 16015,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-05",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-06",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 83512,
+      "B": 66073
+    },
+    "amount_cents": 78530,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-06",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-07",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 9735,
+      "B": 15771
+    },
+    "amount_cents": 237,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-07",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-08",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 97736,
+      "B": 66997
+    },
+    "amount_cents": 68428,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-08",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-09",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 52897,
+      "B": 99751
+    },
+    "amount_cents": 36880,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-09",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-10",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 29457,
+      "B": 73678
+    },
+    "amount_cents": 7282,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-10",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-11",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 12334,
+      "B": 86479
+    },
+    "amount_cents": 8291,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-11",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-12",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 5420,
+      "B": 96147
+    },
+    "amount_cents": 576,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-12",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-13",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 47295,
+      "B": 11305
+    },
+    "amount_cents": 5958,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-13",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-14",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 60069,
+      "B": 68751
+    },
+    "amount_cents": 37147,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-14",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-15",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 7508,
+      "B": 94418
+    },
+    "amount_cents": 6986,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-15",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "unknown_account-16",
+    "category": "unknown_account",
+    "initial_cents": {
+      "A": 45257,
+      "B": 77742
+    },
+    "amount_cents": 1363,
+    "source": "A",
+    "destination": "UNKNOWN",
+    "operation_id": "op-unknown_account-16",
+    "expectation": "reject_no_change"
+  },
+  {
+    "id": "repeat_operation-01",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 84109,
+      "B": 52932
+    },
+    "amount_cents": 27424,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-01",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-02",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 70904,
+      "B": 75095
+    },
+    "amount_cents": 53286,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-02",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-03",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 87098,
+      "B": 312
+    },
+    "amount_cents": 34095,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-03",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-04",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 91777,
+      "B": 10424
+    },
+    "amount_cents": 45986,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-04",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-05",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 31339,
+      "B": 62521
+    },
+    "amount_cents": 10476,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-05",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-06",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 89735,
+      "B": 95074
+    },
+    "amount_cents": 24977,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-06",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-07",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 34575,
+      "B": 94862
+    },
+    "amount_cents": 16126,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-07",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-08",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 13598,
+      "B": 13384
+    },
+    "amount_cents": 3625,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-08",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-09",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 72031,
+      "B": 70903
+    },
+    "amount_cents": 9643,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-09",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-10",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 57725,
+      "B": 31911
+    },
+    "amount_cents": 35826,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-10",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-11",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 61594,
+      "B": 17933
+    },
+    "amount_cents": 11801,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-11",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-12",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 98486,
+      "B": 51593
+    },
+    "amount_cents": 70653,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-12",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-13",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 22451,
+      "B": 72636
+    },
+    "amount_cents": 1533,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-13",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-14",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 19863,
+      "B": 41426
+    },
+    "amount_cents": 15910,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-14",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-15",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 16795,
+      "B": 43659
+    },
+    "amount_cents": 5983,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-15",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "repeat_operation-16",
+    "category": "repeat_operation",
+    "initial_cents": {
+      "A": 8892,
+      "B": 94073
+    },
+    "amount_cents": 6813,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-repeat_operation-16",
+    "expectation": "one_effect_only"
+  },
+  {
+    "id": "history_consistency-01",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 66380,
+      "B": 63043
+    },
+    "amount_cents": 35754,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-01",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-02",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 46596,
+      "B": 51995
+    },
+    "amount_cents": 10126,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-02",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-03",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 23945,
+      "B": 43278
+    },
+    "amount_cents": 16170,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-03",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-04",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 62158,
+      "B": 21700
+    },
+    "amount_cents": 60704,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-04",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-05",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 28298,
+      "B": 27921
+    },
+    "amount_cents": 27566,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-05",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-06",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 77571,
+      "B": 72006
+    },
+    "amount_cents": 24006,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-06",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-07",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 78604,
+      "B": 96121
+    },
+    "amount_cents": 60247,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-07",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-08",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 18084,
+      "B": 30949
+    },
+    "amount_cents": 4443,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-08",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-09",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 81432,
+      "B": 71790
+    },
+    "amount_cents": 20493,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-09",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-10",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 23835,
+      "B": 98937
+    },
+    "amount_cents": 6741,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-10",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-11",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 77504,
+      "B": 79267
+    },
+    "amount_cents": 12063,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-11",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-12",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 36285,
+      "B": 26391
+    },
+    "amount_cents": 29641,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-12",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-13",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 60416,
+      "B": 71231
+    },
+    "amount_cents": 60340,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-13",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-14",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 35932,
+      "B": 94716
+    },
+    "amount_cents": 35124,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-14",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-15",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 91100,
+      "B": 3307
+    },
+    "amount_cents": 38356,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-15",
+    "expectation": "one_record_per_success"
+  },
+  {
+    "id": "history_consistency-16",
+    "category": "history_consistency",
+    "initial_cents": {
+      "A": 51830,
+      "B": 83001
+    },
+    "amount_cents": 38589,
+    "source": "A",
+    "destination": "B",
+    "operation_id": "op-history_consistency-16",
+    "expectation": "one_record_per_success"
+  }
+]
