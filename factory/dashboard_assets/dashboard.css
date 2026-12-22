@@ -8,7 +8,7 @@
   background:var(--bg);
   color:var(--text)
 }
-.stMainBlockContainer {padding:16px 22px!important;max-width:none!important}
+.stMainBlockContainer {padding:20px 48px!important;max-width:1536px!important}
 [data-testid=stVerticalBlock] {gap:12px}
 :is(.st-key-start,.st-key-stop) button {background:var(--ok);color:var(--bg);border:1px solid var(--ok);height:42px}
 :is(.st-key-start,.st-key-stop) button p {font-weight:800;letter-spacing:1px}
@@ -22,87 +22,54 @@
 .st-key-count [data-testid=stNumberInputContainer]::before {content:"Count"}
 .board,.brand {font:16px/1.3 Inter,system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
 .brand {display:flex;align-items:center;gap:12px;height:58px;white-space:nowrap}
-.brand img {width:190px;transform:rotate(-2deg)}
+.brand img {width:176px;transform:rotate(-2deg)}
 .brand b {font:800 16px var(--code);letter-spacing:.05em;color:var(--cyan)}
 .brand .dim {font:14px var(--code);padding-left:12px;border-left:1px solid #40536a}
 .brand .record {margin-left:auto;font:bold 12px var(--code);letter-spacing:.07em;color:var(--dim)}
 .brand strong {font-size:17px;letter-spacing:.03em}
 .sample {background:var(--warn);color:var(--bg);font:bold 14px/26px system-ui;text-align:center;border-radius:6px}
 .ok {color:var(--ok)} .bad {color:var(--warn)} .ghost {color:var(--ghost)} .dim {color:var(--dim)}
-.board,.stats,.mid,.bottom {display:grid;gap:14px;min-width:0}
-.board {grid-template-columns:minmax(0,1fr)}
-.panel {
-  min-width:0;padding:14px 18px;border-radius:15px;border:1px solid var(--line);
-  background:var(--panel);
-  overflow:auto
-}
-.board h2 {display:flex;align-items:center;gap:10px;font:700 20px/26px system-ui;letter-spacing:-.02em;color:var(--text);padding:0;margin:0 0 9px}
-.stats {grid-template-columns:3fr 1fr 1fr;background:#193337;border-radius:15px;overflow:hidden;gap:0}
-.stats .panel {display:grid;align-content:center;gap:2px;padding:12px 24px;border:none;border-radius:0;background:transparent}
-.stats span {font:650 15px/22px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.board {display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.story {padding:clamp(12px,4vh,42px) 0 12px}
+.board .story h1 {color:var(--text);font:680 clamp(36px,3.9vw,60px)/1.1 system-ui;letter-spacing:-.035em;margin:0 0 14px;padding:0}
+.story div {color:var(--dim);font-size:25px;line-height:1.3;min-height:33px}
+.stats {display:grid;grid-template-columns:3fr 1fr 1fr;background:#193337;border-radius:15px;overflow:hidden;gap:0}
+.stats .panel {display:grid;align-content:center;gap:2px;padding:23px 28px;border:none;border-radius:0;background:transparent}
+.stats span {font:600 19px/22px system-ui;color:var(--dim)}
 .stats b {font:730 46px/1.1 system-ui;letter-spacing:-.04em}
 .stats .panel:first-child {overflow:hidden;background:#4ed9d0;color:#092b30;position:relative;isolation:isolate}
-.stats .panel:first-child img {position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+.stats .panel:first-child img {position:absolute;right:0;bottom:0;height:80%;z-index:-1}
 .stats .panel:first-child span {color:#12383b;font-weight:800}
 .stats .panel:first-child b {font-size:clamp(36px,3.85vw,60px)}
-.stats.medium .panel:first-child img {right:-145px}
+.stats.medium .panel:first-child img {height:52%}
 .stats.long .panel:first-child img {display:none}
 .stats.long .panel:first-child b {font-size:clamp(30px,3.35vw,50px)}
 .stats .panel:last-child {border-left:1px solid #375154}
 .stats .panel:nth-child(2) b {color:var(--ok)}
-.mid,.bottom {grid-template-rows:minmax(0,1fr)}
-.mid {grid-template-columns:32% minmax(0,1fr) 27%;height:424px}
-.bottom {grid-template-columns:minmax(0,1fr) 27%;height:clamp(175px,calc(100vh - 677px),370px)}
-.stApp:has(.sample) .bottom {height:calc(100vh - 715px)}
 
-.crew {display:grid;grid-template-rows:repeat(6,1fr);height:calc(100% - 35px)}
-.member {display:grid;align-content:center;align-items:center;grid-template-columns:50px 1fr auto;column-gap:10px;row-gap:2px;position:relative}
-.member+.member {border-top:1px solid var(--line)}
-.member img {width:49px;border-radius:50%;grid-row:1/3}
-.member b {font-size:18px;line-height:22px}
-.member small {grid-column:2/4;font:14px/18px system-ui;color:var(--dim)}
-.badge {font:700 12px/19px var(--code);letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,currentColor 10%,transparent);padding:1px 8px;border-radius:6px}
-.active {background:linear-gradient(90deg,#ad7dff3d,transparent);box-shadow:inset 3px 0 var(--ghost);border-radius:8px}
-@media (prefers-reduced-motion:no-preference) {
-  .active .badge {animation:signal 1s ease-in-out infinite alternate}
+.comparison {display:grid;grid-template-columns:1fr 1fr 1fr;padding:28px 0;border-bottom:1px solid var(--line)}
+.comparison>div {display:grid;gap:10px;padding:0 30px}
+.comparison>div+div {border-left:1px solid #355053}
+.comparison span {color:var(--dim);font-size:19px}
+.comparison b {font:680 clamp(24px,2.2vw,34px)/1.15 system-ui;letter-spacing:-.025em}
+.squad h2 {font:650 21px system-ui;color:var(--text);margin:0 0 15px;padding:0}
+.crew {display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.person {display:grid;justify-items:center;gap:3px;border-radius:18px;padding:10px 2px}
+.person img {height:clamp(52px,8.5vh,86px);border-radius:50%;margin-bottom:6px}
+.person b {font-size:19px}
+.person small {font-size:16px;color:var(--dim)}
+.active {background:#20373b}
+.active b::before {content:"";display:inline-block;width:10px;height:10px;background:var(--ok);border-radius:100%;margin:0 9px 2px 0}
+@media(prefers-reduced-motion:no-preference) {
+  .active b::before {animation:signal 1s ease-out infinite}
 }
-@keyframes signal {to {background:#643cc1;color:white;box-shadow:0 0 14px #ad7dff88}}
-.board ol,.board li,.board dl,.board dd {margin:0;list-style:none;padding:0}
-.board .mono,.board pre {font:14px/1.4 var(--code)}
-.time li {display:grid;grid-template-columns:52px 76px 1fr;gap:8px;height:44px;align-items:center;border-top:1px solid var(--line)}
-.time li:first-child {border:0}
-.time .mono {color:#91abad}
-.time li span:nth-child(2) {color:var(--cyan);font-weight:650;font-size:15px}
-.time li span:last-child {color:var(--text);font:15px/20px system-ui;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.time li:last-child {background:linear-gradient(90deg,transparent,#49ddc91c)}
-.time li span.bad {color:var(--warn)}
-.time li:last-child span.ok {color:var(--ok)}
-.time a {color:inherit!important;text-underline-offset:3px}
-.checks .member {border-bottom:1px solid #304a50;padding:6px 0 17px;margin-bottom:16px}
-.proof {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.proof div {border:1px solid var(--line);background:#0b191e;border-radius:10px;padding:11px;font-weight:600}
-.proof strong {display:block;font:800 28px/1.3 system-ui}
-.proof span {font:14px/20px system-ui}
-.verdict {margin-top:14px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 6%,transparent);border-radius:10px;padding:13px}
-.verdict strong {font:800 23px/1.3 system-ui}
-.verdict div {margin-top:5px;color:var(--text);font-size:15px;overflow-wrap:anywhere}
-.board pre {margin:0;padding:0;background:none;color:inherit;overflow:auto;max-height:calc(100% - 35px)}
-.board dl {display:grid;grid-template-columns:auto 1fr;gap:9px 14px}
-.board dt {color:var(--dim);font-weight:500}
-.board dd {overflow-wrap:anywhere}
+@keyframes signal {to {box-shadow:0 0 0 10px #bce85d00} from {box-shadow:0 0 0 1px #bce85dbb}}
 @media(max-width:1100px) {
-  .mid,.bottom,.stApp:has(.sample) .bottom {grid-template-columns:1fr;grid-template-rows:auto;height:auto}
-  .stats {grid-template-columns:1fr 1fr}
-  .stats .panel:first-child {grid-column:1/-1}
+  .stats,.comparison {grid-template-columns:1fr 1fr}
+  .stats .panel:first-child,.comparison>div:last-child {grid-column:1/-1}
+  .crew {grid-template-columns:repeat(3,1fr)}
   .brand {flex-wrap:wrap;height:auto}
-  .member {min-height:60px}
 }
-
 .st-key-start button:disabled {background:#173b37!important;color:#85f9cf!important;border-color:#4eb993!important}
 .st-key-stop button:disabled {background:#39232d!important;color:#ffab99!important;border-color:#ed8977!important}
 .st-key-start button p,.st-key-stop button p {color:inherit!important}
-.patch {position:relative}
-.patch summary {position:absolute;right:18px;top:16px;cursor:pointer;color:var(--cyan);font-size:14px}
-.patch details[open]+.changes {display:none}
-.patch details[open] {height:calc(100% - 35px)}
-.patch details pre {max-height:100%}
