@@ -38,6 +38,8 @@ class Bank:
             return
         if amount_cents <= 0:
             raise ValueError("amount must be positive")
+        if amount_cents > self._balances[account]:
+            raise ValueError("insufficient funds")
         self._balances[account] -= amount_cents
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
@@ -48,6 +50,8 @@ class Bank:
             raise ValueError("amount must be positive")
         if source not in self._balances or destination not in self._balances:
             raise ValueError("unknown account")
+        if amount_cents > self._balances[source]:
+            raise ValueError("insufficient funds")
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
