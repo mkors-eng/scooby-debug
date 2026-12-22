@@ -26,36 +26,13 @@ CREW = {
     "scooby": "evidence reviewer: may object, cannot approve",
 }
 
-# Original miniature robot portraits. All paths share a 48 × 48 grid.
-PORTRAITS = {
-    "fred": ("#5adfff", "M8 20Q8 12 16 12H32Q40 12 40 20V32Q40 40 32 40H16Q8 40 8 32Z M22 12V6H26V12 M4 22H8V31H4Z M40 22H44V31H40Z",
-             "M13 18H35V30H13Z M19 34H29"),
-    "phantom": ("#bd9aff", "M7 41V23C7 0 41 0 41 23V41L32 36L24 42L16 36Z",
-                "M13 20Q24 15 35 20V30Q24 34 13 30Z"),
-    "shaggy": ("#a1eb65", "M9 21L7 11L16 14L23 4L27 13L39 8L38 20Q46 39 24 41Q3 40 9 21Z",
-               "M12 25A7 7 0 1 0 26 25A7 7 0 1 0 12 25M25 25A6 6 0 1 0 37 25A6 6 0 1 0 25 25M21 35H27"),
-    "velma": ("#ffb45d", "M6 25A18 18 0 0 1 42 25L44 34L34 36L30 41H18L14 36L4 34Z",
-              "M10 19H38V29L33 33H15L10 29Z M21 37H27"),
-    "daphne": ("#ff87c4", "M8 18L17 9H31L40 18V33L29 41H19L8 33Z M9 20L3 12V29L9 32 M39 20L45 12V29L39 32",
-               "M12 18L24 21L36 18V29L24 34L12 29Z"),
-    "scooby": ("#ffda73", "M7 20L13 10H35L41 20L38 35L24 43L10 35Z M12 13L7 4L5 17 M36 13L41 4L43 17",
-               "M11 19H37L34 31H14Z M20 35H28L24 38Z"),
-    "controller": ("#64ebce", "M24 3L43 11V24Q42 36 24 45Q6 36 5 24V11Z",
-                   "M24 9L37 15V24Q36 32 24 38Q12 32 11 24V15Z"),
-}
+ASSETS = ROOT / "factory/dashboard_assets"
 
 
-def portrait(agent):
-    tint, shell, mask = PORTRAITS[agent]
-    lights = ('<path d="M17 23L22 28L31 18" fill="none" stroke="currentColor" stroke-width="3"/>'
-              if agent == "controller" else
-              '<path d="M19 24V27M30 24V27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>')
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" color="{tint}">'
-            f'<path d="{shell}" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>'
-            f'<path d="{mask}" fill="#081321" stroke="#081321" stroke-width="2" stroke-linejoin="round"/>'
-            f'{lights}</svg>')
-    encoded = base64.b64encode(svg.encode()).decode()
-    return f'<img alt="" src="data:image/svg+xml;base64,{encoded}">'
+def artwork(name):
+    encoded = base64.b64encode((ASSETS / f"{name}.svg").read_bytes()).decode()
+    alt = "Scooby-Doo" if name == "logo" else ""
+    return f'<img alt="{alt}" src="data:image/svg+xml;base64,{encoded}">'
 
 
 def show(value):
@@ -198,13 +175,21 @@ def color(status):
 def member(agent, role, events):
     status = next((e["status"] for e in reversed(events) if e["agent"] == agent), None)
     active = status == "running" and events[-1]["agent"] == agent
-    return (f'<div class="member{" active" if active else ""}">{portrait(agent)}'
+    return (f'<div class="member{" active" if active else ""}">{artwork(agent)}'
             f'<b>{agent.title()}</b><span class="badge {color(status)}">{show(status)}</span>'
             f'<small>({role})</small></div>')
 
 
 def crew(events):
     return "".join(member(agent, role, events) for agent, role in CREW.items())
+
+
+def summary_link(summary):
+    return re.sub(
+        r"https://github\.com/[\w.-]+/[\w.-]+/pull/(\d+)\b",
+        r'<a href="\g<0>" target="_blank" rel="noopener noreferrer">PR #\1 ↗</a>',
+        show(summary),
+    )
 
 
 def timeline(events):
@@ -220,7 +205,7 @@ def timeline(events):
         tone = "ghost" if name == "phantom" else ""
         rows.append(f'<li><span class="mono">{stamp}</span><span class="{tone}">{show(name.title())}</span>'
                     f'<span class="{color(event["status"])}" title="{show(event.get("summary"))}">'
-                    f'{show(event.get("summary"))}</span></li>')
+                    f'{summary_link(event.get("summary"))}</span></li>')
     return "".join(rows) or "<li>–</li>"
 
 
@@ -322,7 +307,7 @@ def controls(case, status, finished, sample, events):
         st.html('<div class="sample">SAMPLE DATA</div>')
     header, seed_box, count_box, start, stop = st.columns([8, 1.7, 1.6, 1, 1], vertical_alignment="center")
     recorded = "RECORDED RUN" if finished and not active else ""
-    header.html(f'''<div class="brand">{portrait("phantom")}<b>SCOOBY<span class="ok">.</span>DEBUG</b>
+    header.html(f'''<div class="brand">{artwork("logo")}<b>DEBUG</b>
         <span class="dim">CASE {show(case)} &nbsp; v0.1</span>
         <span class="record">{recorded}</span><strong class="{color(status)}">{status}</strong></div>''')
     local = RUNS == ROOT / "runs" and not sample
@@ -380,7 +365,12 @@ def dashboard():
         (merged if events else DASH, "Repairs merged"),
         (minutes_elapsed(events), "Minutes elapsed"),
     ]
-    strip = "".join(f'<div class="panel"><span>{label}</span><b>{n}</b></div>' for n, label in stats)
+    density = "long" if len(progress) > 21 else "medium" if len(progress) > 17 else ""
+    strip = "".join(
+        f'<div class="panel"><span>{label}</span><b>{n}</b>'
+        f'{artwork("machine") if i == 0 else ""}</div>'
+        for i, (n, label) in enumerate(stats)
+    )
     release = [
         ("Candidate", (after or before).get("candidate")),
         ("Commit", commit),
@@ -389,7 +379,7 @@ def dashboard():
     ]
     evidence = "".join(f'<dt>{label}</dt><dd class="mono">{show(data)}</dd>' for label, data in release)
     st.html(f'''<div class="board">
-      <section class="stats" aria-label="Totals">{strip}</section>
+      <section class="stats {density}" aria-label="Totals">{strip}</section>
       <section class="mid">
         <div class="panel"><h2>Scooby Squad</h2><div class="crew">{crew(events)}</div></div>
         <div class="panel"><h2>Incident timeline</h2><ol class="time">{timeline(events)}</ol></div>
@@ -409,5 +399,5 @@ def dashboard():
 
 
 st.set_page_config(page_title="Scooby.Debug", layout="wide")
-st.html(ROOT / "factory/dashboard_assets/dashboard.css")
+st.html(ASSETS / "dashboard.css")
 dashboard()
