@@ -66,7 +66,21 @@ if mode == "tamper": bank.write_text(good + "\\n# changed after the tests\\n")
 if mode == "outside": (Path("worktrees") / name / "ACCEPTANCE.md").write_text("weaker")
 start("scooby"); end("scooby", "VERDICT: PASS"); say(type="result", result="done")
 '''
-GROUPS = ("promotion", "rejection", "stop", "limits")
+GROUPS = ("publish", "promotion", "rejection", "stop", "limits")
+FAKE_GH = '''#!/usr/bin/env python3
+import json, os, subprocess, sys
+state = os.environ["FAKE_GH"]
+args = sys.argv[1:]
+if args[:2] == ["pr", "create"]:
+    if os.environ.get("FAKE_GH_FAIL"): sys.exit("no permission")
+    json.dump({"args": args, "body": open(args[args.index("--body-file") + 1]).read()}, open(state, "w"))
+    print("https://github.example.invalid/pull/1")
+else:  # merged when the base branch on the remote contains the head branch
+    saved = json.load(open(state))["args"]
+    base, head = (saved[saved.index(flag) + 1] for flag in ("--base", "--head"))
+    done = subprocess.run(["git", "--git-dir", os.environ["FAKE_ORIGIN"], "merge-base", "--is-ancestor", head, base])
+    print("OPEN" if done.returncode else "MERGED")
+'''
 failures = total = 0
 
 
@@ -139,6 +153,34 @@ def main(group):
 
         def last(rows):
             return (rows[-1]["stage"], rows[-1]["status"]) if rows else None
+
+        if group == "publish":
+            origin = base / "origin.git"
+            subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+            git("remote", "set-url", "origin", str(origin))
+            (base / "bin").mkdir()
+            (base / "bin/gh").write_text(FAKE_GH)
+            (base / "bin/gh").chmod(0o755)
+            os.environ.update(PATH=f"{base / 'bin'}:{os.environ['PATH']}", FAKE_GH=str(base / "gh.json"),
+                              FAKE_ORIGIN=str(origin))
+            options = {"args": ("--seed", str(SEED), "--publish")}
+            code, output, rows = run("repair", **options)
+            check("publish: refuses an unpushed branch", code == 3 and "push the branch first" in output, output)
+            git("push", "-q", "origin", "test-release")
+            code, output, rows = run("repair", **options)
+            check("publish: exit 0 and publish event", code == 0 and last(rows) == ("publish", "pass"), output)
+            check("publish: remote has the merged release branch",
+                  git("ls-remote", "origin", "refs/heads/test-release").split()[0] == git("rev-parse", "HEAD"))
+            body = json.loads((base / "gh.json").read_text())["body"]
+            check("publish: evidence in the request, no local paths", "VERDICT: PASS" in body and str(root) not in body, body)
+            git("push", "-q", "--force", "origin", f"{start}:refs/heads/test-release")
+            (base / "gh.json").unlink()
+            code, output, rows = run("wrong", **options)
+            check("publish: a failed repair opens no request", code == 1 and not (base / "gh.json").exists(), output)
+            os.environ["FAKE_GH_FAIL"] = "1"
+            code, output, rows = run("repair", **options)
+            check("publish: a GitHub error is reported as such",
+                  code == 2 and last(rows) == ("publish", "blocked") and "not published" in rows[-1]["summary"], output)
 
         if group == "promotion":
             # A verified repair is merged and joins the regression cases.

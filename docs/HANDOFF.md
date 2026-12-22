@@ -2,7 +2,7 @@
 Read this first, then CLAUDE.md. Talk to the user in Russian, briefly. Everything in the repository stays in English.
 
 **Done:** bank v0.1, 137 tests (64 fail by design of an openly limited baseline, see reports/baseline_v0.1.md), runner, evidence verdict, guard hook, six agents. Two full repairs run by Fred passed on the first attempt (152 s and 98 s).
-**Also done:** `factory/controller.py`: worktree, Fred, evidence gate, merge, full suite before and after, revert, events, STOP. `factory/check_controller.py` tests it without agents (51 checks, about 10 s).
+**Also done:** `factory/controller.py`: worktree, Fred, evidence gate, merge, full suite before and after, revert, events, STOP. `factory/check_controller.py` tests it without agents (57 checks, about 10 s).
 The dashboard (`factory/dashboard.py`) is merged.
 **Not done:** deployment; three full cases in one run.
 
@@ -22,6 +22,7 @@ These runs and their records are on local branches `test/controller-1` and `test
 Stop with `touch runs/STOP` from another terminal, or Ctrl-C.
 
 - It merges into the checked-out branch and refuses `main`. Do not edit tracked files or switch branches during a run: it then refuses to merge.
+- `--publish` turns every merged repair into a merged GitHub pull request with its evidence. Push the branch first: `git push -u origin release/demo`. Tested only against a fake GitHub so far.
 - A handled STOP file moves into the run's folder. One left from before blocks a start; remove it with `rm runs/STOP`.
 - Keep `worktrees/` until the demo is over: the verdict of a finished run needs it.
 - Exit codes: 0 done, 1 failed, 2 unknown, 3 refused, 4 stopped.

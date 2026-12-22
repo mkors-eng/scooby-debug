@@ -1,12 +1,14 @@
 """Deterministic repair-loop controller. No agent decides anything here.
 
-    python3 factory/controller.py --seed N [--count 1..3]
+    python3 factory/controller.py --seed N [--count 1..3] [--publish]
     touch runs/STOP        # stop it (Ctrl-C does the same)
 
 For each selected case: create a candidate worktree, let Fred's crew work on
 it, then decide from recorded evidence alone. Only a PASS from
 scripts/evidence.py is merged into the checked-out branch, and the merge is
 undone if the full suite shows that anything which passed before now fails.
+With --publish, each merged repair also becomes a GitHub pull request with its
+evidence, and the release branch is pushed, which marks the request as merged.
 
 Exit codes: 0 every case was merged or needed no repair, 1 a case failed,
 2 a case is unknown (timeout, missing evidence), 3 refused to start, 4 stopped.
@@ -32,6 +34,7 @@ from select_scenario import MAX_CASES, select  # noqa: E402
 RUNS = ROOT / "runs"
 STOP = RUNS / "STOP"
 AGENT_SECONDS = 600
+PUBLISH_SECONDS = 60  # per GitHub command
 SUITE_SECONDS = 90  # the runner's own limit is 60
 TERM_SECONDS = 3  # grace between SIGTERM and SIGKILL; STOP must finish within 10 s
 POLL_SECONDS = 0.25
@@ -139,8 +142,8 @@ class Tracker:
 
 
 class Controller:
-    def __init__(self, seed, count):
-        self.seed, self.count = seed, count
+    def __init__(self, seed, count, publish=False):
+        self.seed, self.count, self.publishing = seed, count, publish
         now = datetime.datetime.now()
         self.stamp = f"{now:%m%d-%H%M%S}"
         self.run_id = f"run-{self.stamp}-seed{seed}"
@@ -397,6 +400,49 @@ class Controller:
         self.event("controller", "merge", "pass",
                    f"Merged {merge[:7]} into {self.branch}; full suite {len(passed_before)} to {len(passed_after)} "
                    f"of {total} passed, none lost", merge)
+        if self.publishing:
+            self.publish(after, merge, len(passed_before), len(passed_after), total)
+
+    def remote(self, name, *command):
+        """Run one GitHub command under STOP and a time limit. Return its output."""
+        log = self.work / f"publish-{name}.log"
+        if self.supervise(list(command), PUBLISH_SECONDS, log):
+            raise Blocked(f"{name} failed: {Path(f'{log}.stderr').read_text().strip()[-200:]}")
+        return log.read_text().strip()
+
+    def publish(self, after, merge, passed_before, passed_after, total):
+        """Open a pull request for the merged repair, then push the release branch."""
+        self.stage = "publish"
+        head = f"candidate/{self.candidate}"
+        before = self.latest("before")
+        body = self.work / "pull-request.md"
+        body.write_text(f"""Automatic repair of synthetic scenario `{self.case_id}` in the fictional bank.
+
+| Evidence | Before | After |
+|---|---|---|
+| Selected case and known passes | {before['counts']['failed']} of {before['counts']['total']} failed | {after['counts']['failed']} of {after['counts']['total']} failed |
+| Full suite, passed | {passed_before} of {total} | {passed_after} of {total} |
+
+**VERDICT: PASS**, computed by `scripts/evidence.py` from recorded results, not from agent reports.
+
+- Test runs: `{before['run_id']}`, `{after['run_id']}`
+- Tested source SHA-256: `{after['candidate_sha256']}`
+- Verifier commit: `{after['verifier_commit']}`
+- Merge commit: `{merge}`
+
+The tests cover {total} checks, not every possible bug.
+""")
+        self.remote("push-candidate", "git", "push", "origin", f"{head}:refs/heads/{head}")
+        url = self.remote("create", "gh", "pr", "create", "--base", self.branch, "--head", head,
+                          "--title", f"Repair {self.case_id}", "--body-file", str(body)).splitlines()[-1]
+        self.remote("push-release", "git", "push", "origin", f"{self.branch}:refs/heads/{self.branch}")
+        for attempt in range(8):  # GitHub notices the merge with a short delay
+            state = self.remote("state", "gh", "pr", "view", url, "--json", "state", "--jq", ".state")
+            if state == "MERGED":
+                self.event("controller", "publish", "pass", f"Pull request merged: {url}", merge)
+                return
+            time.sleep(1)
+        raise Blocked(f"{url} is {state}, not merged")
 
     def revert(self, merge, error):
         why = "STOP" if isinstance(error, Stopped) else str(error) or type(error).__name__
@@ -458,7 +504,8 @@ class Controller:
                 except Blocked as error:
                     worst = max(worst, 2)
                     if not self.undone:
-                        self.event("controller", self.stage, "blocked", f"Not merged. {error}")
+                        lead = "Merged, but not published." if self.stage == "publish" else "Not merged."
+                        self.event("controller", self.stage, "blocked", f"{lead} {error}")
             return worst
         except Stopped:
             self.event("controller", "stop", "stopped", f"STOP: {self.kill_note}. Nothing merged after STOP")
@@ -474,6 +521,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--count", type=int, default=1, choices=range(1, MAX_CASES + 1))
+    parser.add_argument("--publish", action="store_true", help="open a GitHub pull request for each merged repair")
     args = parser.parse_args(argv)
     RUNS.mkdir(exist_ok=True)
     with open(RUNS / "controller.lock", "w") as lock:
@@ -485,9 +533,13 @@ def main(argv=None):
         if STOP.exists():
             print("REFUSED: runs/STOP exists. Remove it to allow a new run: rm runs/STOP")
             return 3
-        controller = Controller(args.seed, args.count)
+        controller = Controller(args.seed, args.count, args.publish)
         try:
             controller.check_checkout()
+            if args.publish:
+                pushed = git("ls-remote", "origin", f"refs/heads/{controller.branch}").split()
+                if not pushed or pushed[0] != git("rev-parse", "HEAD"):
+                    raise Refused(f"push the branch first: git push -u origin {controller.branch}")
         except Refused as error:
             print(f"REFUSED: {error}")
             return 3
