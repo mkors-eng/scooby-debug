@@ -3,8 +3,8 @@
 Fictional accounts and synthetic data only. All amounts are integer cents.
 
 v0.1 covers the happy path: it carries out each operation as requested and
-records it. Not implemented yet: request validation (amounts, accounts,
-available funds) and detection of repeated operation IDs.
+records it. Amounts must be positive. Not implemented yet: request validation
+(accounts, available funds) and detection of repeated operation IDs.
 """
 
 
@@ -25,17 +25,24 @@ class Bank:
         return [dict(record) for record in self._history]
 
     def deposit(self, operation_id, account, amount_cents):
+        self._require_positive(amount_cents)
         self._balances[account] += amount_cents
         self._record(operation_id, "deposit", None, account, amount_cents)
 
     def withdraw(self, operation_id, account, amount_cents):
+        self._require_positive(amount_cents)
         self._balances[account] -= amount_cents
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
     def transfer(self, operation_id, source, destination, amount_cents):
+        self._require_positive(amount_cents)
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
+
+    def _require_positive(self, amount_cents):
+        if amount_cents <= 0:
+            raise ValueError("amount_cents must be positive")
 
     def _record(self, operation_id, kind, source, destination, amount_cents):
         self._history.append({
