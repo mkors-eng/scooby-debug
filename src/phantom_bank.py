@@ -3,8 +3,8 @@
 Fictional accounts and synthetic data only. All amounts are integer cents.
 
 v0.1 covers the happy path: it carries out each operation as requested and
-records it. Amounts must be positive. Not implemented yet: request validation
-(accounts, available funds) and detection of repeated operation IDs.
+records it. Amounts must be positive and operation IDs must not repeat. Not
+implemented yet: full request validation (accounts, available funds).
 """
 
 
@@ -25,11 +25,13 @@ class Bank:
         return [dict(record) for record in self._history]
 
     def deposit(self, operation_id, account, amount_cents):
+        self._require_new(operation_id)
         self._require_positive(amount_cents)
         self._balances[account] += amount_cents
         self._record(operation_id, "deposit", None, account, amount_cents)
 
     def withdraw(self, operation_id, account, amount_cents):
+        self._require_new(operation_id)
         self._require_positive(amount_cents)
         if amount_cents > self._balances[account]:
             raise ValueError("insufficient funds")
@@ -37,6 +39,7 @@ class Bank:
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
     def transfer(self, operation_id, source, destination, amount_cents):
+        self._require_new(operation_id)
         self._require_positive(amount_cents)
         if destination not in self._balances:
             raise ValueError("unknown destination account")
@@ -45,6 +48,10 @@ class Bank:
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
+
+    def _require_new(self, operation_id):
+        if any(record["operation_id"] == operation_id for record in self._history):
+            raise ValueError("repeated operation_id")
 
     def _require_positive(self, amount_cents):
         if amount_cents <= 0:
