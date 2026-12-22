@@ -204,7 +204,8 @@ class Controller:
         base = self.work / name
         source = ROOT / "src"
         before = tree_hash(source)
-        self.supervise([sys.executable, "-I", "-B", "-c", FULL_SUITE, str(ROOT / "scripts"), str(source), str(base)],
+        # python3, as in the agents' runner: the dashboard starts this file with .venv's Python.
+        self.supervise(["python3", "-I", "-B", "-c", FULL_SUITE, str(ROOT / "scripts"), str(source), str(base)],
                        SUITE_SECONDS, f"{base}.log")
         try:
             code = json.loads(Path(f"{base}.code").read_text())
