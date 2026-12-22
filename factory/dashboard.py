@@ -170,7 +170,7 @@ def crew(events):
 
 def timeline(events):
     rows = []
-    for event in events[-10:]:
+    for event in events[-8:]:
         try:
             elapsed = datetime.fromisoformat(event["timestamp"]) - datetime.fromisoformat(events[0]["timestamp"])
             minutes, seconds = divmod(int(elapsed.total_seconds()), 60)
@@ -180,7 +180,8 @@ def timeline(events):
         name = event["stage"] if event["agent"] == "controller" else event["agent"]
         tone = "ghost" if name == "phantom" else ""
         rows.append(f'<li><span class="mono">{stamp}</span><span class="{tone}">{show(name.title())}</span>'
-                    f'<span class="{color(event["status"])}">{show(event.get("summary"))}</span></li>')
+                    f'<span class="{color(event["status"])}" title="{show(event.get("summary"))}">'
+                    f'{show(event.get("summary"))}</span></li>')
     return "".join(rows) or "<li>–</li>"
 
 
@@ -205,6 +206,63 @@ def diff(after):
     return "\n".join(lines) or DASH
 
 
+def suite_score(folder, phase):
+    path = folder / f"full-{phase}.json"
+    if path.resolve() != path:
+        return None
+    data = record(read(path))
+    passed, total = data.get("passed"), data.get("total")
+    if type(passed) is int and type(total) is int and 0 <= passed <= total:
+        return passed, total
+    return None
+
+
+def suite_progress(events, cases):
+    """Follow successful merges in log order, once per case."""
+    merged = {}
+    for event in events:
+        if event["stage"] == "merge" and event["status"] == "pass":
+            merged[event["case_id"]] = event
+    scores = []
+    for case_id, event in merged.items():
+        before, after = cases[case_id][:2]
+        candidate = (after or before).get("candidate")
+        run_id = event["run_id"]
+        pair = [None, None]
+        if re.fullmatch(r"[\w-]+", run_id):
+            run = RUNS / run_id
+            # The controller names candidate folders <case_id>-<stamp>.
+            if not candidate and re.fullmatch(r"[\w-]+", case_id) and run.is_dir() and run.resolve() == run:
+                matches = list(run.glob(f"{case_id}-*/full-before.json"))
+                if len(matches) == 1:
+                    candidate = matches[0].parent.name
+            if isinstance(candidate, str) and re.fullmatch(r"[\w-]+", candidate):
+                pair = [suite_score(run / candidate, phase) for phase in ("before", "after")]
+        if not scores:
+            scores.append(pair[0])
+        scores.append(pair[1])
+    totals = {s[1] for s in scores if s}
+    if not totals:
+        return DASH, len(merged)
+    if len(totals) == 1:
+        steps = " → ".join(str(s[0]) if s else DASH for s in scores)
+        return f"{steps} of {totals.pop()}", len(merged)
+    return " → ".join(f"{s[0]}/{s[1]}" if s else DASH for s in scores), len(merged)
+
+
+def minutes_elapsed(events):
+    if not events:
+        return DASH
+    try:
+        start = datetime.fromisoformat(events[0]["timestamp"])
+        end = datetime.fromisoformat(events[-1]["timestamp"])
+        if end >= start:
+            return f"{(end - start).total_seconds() / 60:.1f}"
+    except (ValueError, TypeError):
+        pass
+    return DASH
+
+
 @st.cache_resource
 def worker():
     return Lock(), {}
@@ -216,14 +274,16 @@ def controls(case, status, finished, sample):
         active = "child" in jobs and jobs["child"].poll() is None
     if sample:
         st.html('<div class="sample">SAMPLE DATA</div>')
-    header, seed_box, start, stop = st.columns([10, 1.6, 1.2, 1.2], vertical_alignment="center")
+    header, seed_box, count_box, start, stop = st.columns([8, 1.7, 1.6, 1, 1], vertical_alignment="center")
     recorded = "RECORDED RUN" if finished and not active else ""
     header.html(f'''<div class="brand"><b>SCOOBY<span class="ok">.</span>DEBUG</b>
         <span class="dim">CASE {show(case)} &nbsp; v0.1</span>
         <span>{recorded}</span><strong class="{color(status)}">{status}</strong></div>''')
     local = RUNS == ROOT / "runs" and not sample
     seed = seed_box.number_input("Seed", min_value=0, value=0, label_visibility="collapsed",
-                                 help="Scenario seed", disabled=not local)
+                                 key="seed", disabled=not local)
+    count = count_box.number_input("Count", min_value=1, max_value=3, value=1,
+                                   key="count", label_visibility="collapsed", disabled=not local)
     blocked = not local or not CONTROLLER.is_file() or active or (RUNS / "STOP").exists()
     hint = "Launch the local controller with the selected seed"
     if not local:
@@ -237,7 +297,7 @@ def controls(case, status, finished, sample):
         with lock:
             if "child" not in jobs or jobs["child"].poll() is not None:
                 jobs["child"] = subprocess.Popen(
-                    [sys.executable, str(CONTROLLER), "--seed", str(seed)],
+                    [sys.executable, str(CONTROLLER), "--seed", str(seed), "--count", str(count)],
                     cwd=ROOT, stdin=subprocess.DEVNULL, start_new_session=True)
         st.rerun()
     if stop.button("STOP", key="stop", width="stretch",
@@ -265,17 +325,13 @@ def dashboard():
     status, finished = state(last, value, commit, deployed)
     controls(case, status, finished, sample)
 
-    checked = sum(bool(item[0]) for item in cases.values())
-    fixed = sum(item[2] == "PASS" for item in cases.values())
-    passed, _, total = counts(after or before)
-    interventions = sum(e["agent"] == "human" for e in events)
+    progress, merged = suite_progress(events, cases)
     stats = [
-        (checked or DASH, "scenarios checked"),
-        (fixed if checked else DASH, "cases fixed"),
-        (f"{passed} / {total}" if passed is not None else DASH, "tests passed"),
-        (interventions or DASH, "human interventions"),
+        (progress, "Full suite · tests passed"),
+        (merged if events else DASH, "Repairs merged"),
+        (minutes_elapsed(events), "Minutes elapsed"),
     ]
-    strip = "".join(f'<div class="panel"><b>{n}</b><span>{label}</span></div>' for n, label in stats)
+    strip = "".join(f'<div class="panel"><span>{label}</span><b>{n}</b></div>' for n, label in stats)
     release = [
         ("Candidate", (after or before).get("candidate")),
         ("Commit", commit),
