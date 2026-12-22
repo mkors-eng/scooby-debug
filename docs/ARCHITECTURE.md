@@ -10,7 +10,7 @@ Event JSONL schema: timestamp, run_id, case_id, agent, stage, status, summary, a
 MVP: one worker at a time, one bank module, trusted pytest suite, bounded scenario generator, a subprocess adapter to installed Claude Code or organizer-provided agent runtime, Git diff and Streamlit UI. Verify runtime flags locally with `claude --help`. No invented API endpoints. Confirm Islo deployment mechanism onsite. Prefer one real end-to-end case over six parallel agents or visual polish.
 
 ## Agent configuration and controls
-Status: the pieces below are configured. The controller loop, promotion gate, STOP handling, bank, independent test suite and dashboard are not implemented.
+Status: the pieces below are configured. The bank baseline (`src/phantom_bank.py`, v0.1) and the independent test suite (`tests/`, see `tests/CONTRACT.md`) exist. The controller loop, promotion gate, STOP handling and dashboard are not implemented.
 
 | Concern | Mechanism | Enforced by |
 |---|---|---|
@@ -19,6 +19,7 @@ Status: the pieces below are configured. The controller loop, promotion gate, ST
 | Test execution | Shaggy may run only `python3 scripts/run_tests.py --candidate NAME --case ID --phase before\|after` | Hook, then macOS `sandbox-exec` around candidate code |
 | Developer writes | Daphne may write only `worktrees/<candidate>/src/**` | Hook |
 | Verifier integrity | Runner refuses to run while verifier files differ from the current commit | Runner |
+| Tests per run | Smoke tests, the selected case and every case in `tests/regression_cases.json`; the full 128 run separately | `tests/conftest.py` |
 | Evidence verdict | `scripts/evidence.py` computes PASS, FAIL or UNKNOWN; the hook rejects a Scooby PASS or FAIL that differs from it | Hook; `scripts/verdict.py` for the controller |
 | Secrets | `Read` deny rules in `.claude/settings.json`; the six agents cannot read outside the project | Claude Code and hook |
 
