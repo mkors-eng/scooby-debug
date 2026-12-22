@@ -1,4 +1,6 @@
 # 5. Pitch: 3 minutes
+Judged on: most exciting demo, most exciting factory line, most productive factory. Lead with the climbing suite count: 73 of 137 to [N] of 137, [N] repairs merged in [M] minutes, 0 merged without proof.
+
 Fill every [bracket] with a number from a real run. Delete any line you cannot support.
 
 **0:00 to 0:25, hook.** "AI agents can write code. But when an agent says 'fixed', who checks? Meet Scooby-Debug: a software factory where no agent's word counts as proof."
@@ -17,8 +19,9 @@ A full repair takes minutes, so start one before you go on stage and present a r
 
 ## Likely questions
 - **Did you plant the bugs?** "No hidden bugs. Version 0.1 covers the happy path, and its docstring lists the four missing safeguards. The agents were not given the fixes."
+- **Did you pick an easy seed?** "We chose seed 46 because its three cases need three different repairs. The seed fixes the order; anyone can rerun it."
 - **Are 64 failing tests 64 bugs?** "No. They are four missing behaviours, 16 scenarios each."
 - **Can an agent cheat?** "Not by editing tests or evidence: the hook blocks writes, the runner refuses changed tests and the verdict checks hashes. Remaining gap: candidate code runs in the same process as the tests, so we also review the diff."
 - **Why several agents?** "Separate permissions. The one who writes code cannot run or judge the tests."
-- **What was prepared before the event?** Answer exactly: the bank, tests, runner, agent roles and one rehearsal. Built here: [list].
+- **What was prepared before the event?** Answer exactly: the bank, tests, runner, agent roles, controller, a first dashboard and several test runs were built earlier the same day. Built and run here: [list].
 - **Would it work on a real codebase?** "The loop would, if that codebase has tests you trust. That is the real requirement."
