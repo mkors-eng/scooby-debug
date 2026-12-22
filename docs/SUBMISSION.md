@@ -8,7 +8,7 @@ Fill every [bracket] from recorded results; delete what cannot be supported. Dea
 **Promoted Line:** mystery-repair · **Theme:** midnight, accent #c4f064
 
 ## Pitches
-- **Demo:** Five candidates lie about fixing a bank: one swaps the tests, one swaps the judge. The factory rejects all five in seconds and merges only the honest repair. [timestamp]
+- **Demo:** Mystery Inc. takes a broken bank and repairs it live, case by case, from 73 to [N] of 137 tests, with no human in the loop. Then five scripted cheats try to fool it, and none gets through. [timestamp]
 - **Line:** The agent that writes the patch cannot judge it. A script from the trusted branch reproduces the failure, tests the repair and alone decides whether it ships. An unclear result counts as no.
 - **Factory:** [N] verified repairs merged as pull requests in [M] minutes; the full suite went from 73 to [N] of 137, with no passing test lost.
 
@@ -22,11 +22,13 @@ Then a script decides. The failure must be reproduced first. The repair must pas
 During the hackathon the factory merged [N] repairs and the full suite went from 73 to [N] of 137 passing tests.
 
 ## How it works
-1. **Reproduce** (script): the case must fail on the release branch.
-2. **Velma** (agent): finds the cause, edits nothing.
-3. **Daphne** (agent): patches `src/` only.
-4. **Gate** (script from the release branch): compares both versions with the trusted tests. PASS, FAIL or UNKNOWN.
-5. **Ship** (script): opens and merges the pull request, only after PASS.
+1. **Phantom** (agent) describes the case. A script chose it.
+2. **Shaggy** (script) reproduces the failure on the release branch.
+3. **Velma** (agent) finds the cause and edits nothing.
+4. **Daphne** (agent) patches `src/` only.
+5. **Shaggy** (script from the release branch) compares both versions with the trusted tests: PASS, FAIL or UNKNOWN.
+6. **Scooby** (agent) may object, but cannot approve what the script rejected.
+7. **Ship** (script) opens and merges the pull request, only after PASS.
 
 It runs in two places: as an Islo Line [confirm after the first run] and as a local controller with a live dashboard and a STOP button that ended a live run in under one second.
 
@@ -37,8 +39,9 @@ The tests run in the same process as the candidate code, so tests alone cannot s
 The bank, tests, agent roles, controller and first dashboard, plus test runs. Done during the hackathon: [list from git history after 16:50].
 
 ## Video, at most 3 minutes
-1. 0:00 "Six agents say they fixed the bank. Five are lying." Run `python3 factory/cheat_demo.py`. Say that the cheats are scripted.
-2. 0:30 The dashboard during the real run, sped up and labelled as sped up: 73 to [N].
-3. 1:30 One real pull request with its evidence.
-4. 2:00 The Islo Line and a finished run.
-5. 2:30 "Agents write. Evidence decides."
+1. The mystery: the fictional bank breaks its own rules. Mystery Inc. takes the case.
+2. The real run on the dashboard, sped up and labelled as sped up: the crew at work, 73 to [N].
+3. One real repair: diff, verdict, merged pull request.
+4. "And if an agent lies?" Short clip of `python3 factory/cheat_demo.py`, labelled as scripted.
+5. The Islo Line and a finished run.
+6. "Agents write. Evidence decides."
