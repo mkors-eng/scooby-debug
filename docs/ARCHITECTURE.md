@@ -10,7 +10,7 @@ Event JSONL schema: timestamp, run_id, case_id, agent, stage, status, summary, a
 MVP: one worker at a time, one bank module, trusted pytest suite, bounded scenario generator, a subprocess adapter to installed Claude Code or organizer-provided agent runtime, Git diff and Streamlit UI. Verify runtime flags locally with `claude --help`. No invented API endpoints. Confirm Islo deployment mechanism onsite. Prefer one real end-to-end case over six parallel agents or visual polish.
 
 ## Agent configuration and controls
-Status: the pieces below are configured. The bank baseline (`src/phantom_bank.py`, v0.1) and the independent test suite (`tests/`, see `tests/CONTRACT.md`) exist. The controller loop, promotion gate, STOP handling and dashboard are not implemented.
+Status: the pieces below are configured. The bank baseline (`src/phantom_bank.py`, v0.1) and the independent test suite (`tests/`, see `tests/CONTRACT.md`) exist. The controller (`factory/controller.py`) implements the loop, promotion gate and STOP. Deployment is not implemented.
 
 | Concern | Mechanism | Enforced by |
 |---|---|---|
@@ -21,6 +21,8 @@ Status: the pieces below are configured. The bank baseline (`src/phantom_bank.py
 | Verifier integrity | Runner refuses to run while verifier files differ from the current commit | Runner |
 | Tests per run | Smoke tests, the selected case and every case in `tests/regression_cases.json`; the full 128 run separately | `tests/conftest.py` |
 | Evidence verdict | `scripts/evidence.py` computes PASS, FAIL or UNKNOWN; the hook rejects a Scooby PASS or FAIL that differs from it | Hook; `scripts/verdict.py` for the controller |
+| Promotion | Merge only after a PASS from `evaluate()`; the full suite runs before and after, and a merge that loses a passing test is reverted | `factory/controller.py` |
+| STOP | `runs/STOP`, Ctrl-C or SIGTERM ends the run and every process it started, including pytest in its own session | `factory/controller.py` |
 | Secrets | `Read` deny rules in `.claude/settings.json`; the six agents cannot read outside the project | Claude Code and hook |
 
 The guard is a `PreToolUse` hook with `onFailure: "block"`, so tool calls are blocked if it cannot run. It applies to the six agents by name. It does not restrict a session started without `--agent fred`, which is treated as the human's own.
