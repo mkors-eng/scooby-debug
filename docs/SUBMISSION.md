@@ -1,55 +1,72 @@
 # Submission
+Submitted Dec 22 2026, 18:25 Israel time: https://htfbw55r6rnhk64bq6z9g7r5z.ca-1.share.islo.dev/s/mystery-inc
+
 **Team:** Mystery Inc. · **Members:** Mark Korshever (GitHub mkors-eng), Product; Evgenia Gimelshtein, Product
 **Project:** Scooby-Debug
-**Tagline:** A detective squad on Islo that finds the cause of a bug, repairs it and delivers a tested fix.
+**Tagline:** A detective squad on Islo. It takes the case, finds the culprit in your code and delivers a tested fix.
 **Repository:** https://github.com/mkors-eng/scooby-debug
-**Promoted Line:** mystery-repair · **Theme:** midnight, accent #bce85d
+**Promoted Line:** mystery-repair
 
 ## Pitches
-- **Demo:** A bank pays out 37 cents it does not have. Follow the Scooby squad through a real Islo run: the clue, the culprit, a four-line fix, 137 of 137 checks green, case closed. Then five tricksters try to fool the squad, and all five are caught.
-- **Line:** mystery-repair takes one bug from clue to merged fix in seven steps: Phantom presents it, Shaggy reproduces it, Velma finds the cause, Daphne repairs it, Shaggy retests everything, Scooby reviews the evidence, Ship merges. It started on schedule and merged a fix with zero clicks. If anything is unclear, nothing ships.
-- **Factory:** 8 verified repairs merged as 8 pull requests: 4 by the local factory in 7 min 19 s and 4 by the Islo Line. No passing test was lost. Islo: 4 of 5 runs succeeded, about $0.48 per merged pull request, failed runs included.
+- **Demo:** The Case of the Missing 37 Cents. A bank pays out money it does not have, and the Scooby squad takes the case in a real Islo run: clue, culprit, four-line fix, case closed. Five tricksters get caught. The fee? 48 cents of Scooby Snacks.
+- **Line:** Seven steps, zero clicks. mystery-repair woke up on schedule, reproduced the bug, found the cause, wrote a four-line fix, retested all 137 checks, reviewed the evidence and merged pull request 8. A failed check sends the case back to Velma once. If anything is unclear, nothing ships.
+- **Factory:** 8 verified fixes, 8 merged pull requests in one evening. On Islo: 4 of 4 weak spots closed, 137 of 137 checks green (up from 73), $0.48 per merged fix with every run included. The local factory closed the same four in 7 min 19 s. Not one working check was lost.
 
 ## Description
-Software faces more cyber risk every day, and weak spots do not wait. When an AI agent says "fixed", who checks?
+**17:48. A new case lands.** A customer has $713.93 and sends $714.30. The bank says yes. The balance is now minus 37 cents, and nobody noticed.
 
-Scooby-Debug is a repair factory run by one squad of agents. Fred (team lead) plans and delegates. Phantom (case presenter) describes the fault. Shaggy (tester) reproduces it and runs the checks. Velma (investigator) finds the root cause. Daphne (developer) fixes the code. Scooby (evidence reviewer) may object, but cannot approve.
+Scooby-Debug is a detective squad for software bugs, built as a working Line on Islo. You give it a case. It gives you a tested fix, merged, with all the evidence attached.
 
-Every fix has to earn its merge. The failure must be reproduced first. The repair must pass that case without losing any test that passed before, and it may change only application code. Missing, changed or unclear evidence means no merge.
+**The squad**
+- **Fred (team lead)** plans and delegates
+- **Phantom (case presenter)** describes the fault
+- **Shaggy (tester)** makes it happen again, then retests everything
+- **Velma (investigator)** finds the root cause
+- **Daphne (developer)** fixes the code
+- **Scooby (evidence reviewer)** may object, cannot approve
 
-The squad works on a small fictional bank whose version 0.1 openly lacks four safeguards: checks on amounts, accounts and available funds, and detection of repeated operations.
+**How the case ended.** Velma followed the money: nobody checked the balance. Daphne wrote four lines. All 137 checks turned green, Scooby had no objection, and the fix was merged as pull request 8. A schedule started this run, and nobody touched it until the merge.
 
-During the hackathon the local factory merged 4 repairs in two runs, 7 min 19 s from start to finish (pull requests 1 to 4), and the full suite went from 73 to 137 of 137 passing tests. No human stepped in while it ran. As an Islo Line, the same squad repaired four of the same safeguards again on a separate branch (pull requests 5 to 8), from 73 to 137 of 137. The last run was started by a schedule, not by a person.
+**The score on Islo:** 4 of 4 weak spots closed, checks passed up from 73 to 137 of 137, $0.48 per merged fix. That is the squad's fee in Scooby Snacks. The bank keeps its money, the squad gets its treats, everybody wins.
+
+**Where you could use it.** Picture an online shop that charges a customer twice at night. The Line wakes up, reproduces the bug, repairs it and tests everything. In the morning you open a ready fix with the evidence. This is an example, but our Line already repaired this kind of bug in the demo bank: a repeated operation, pull request 5.
+
+The bank and its money are fictional, and its four weak spots were known in advance.
 
 ## How it works
-1. **Phantom (case presenter)**, agent: describes the case. The case is chosen outside the agents.
-2. **Shaggy (tester)**, script on Islo: reproduces the failure on the release branch.
-3. **Velma (investigator)**, agent: finds the root cause and edits nothing.
-4. **Daphne (developer)**, agent: patches `src/` only.
-5. **Shaggy (tester)**, the gate script, read from the release branch: compares both versions with the trusted tests. PASS, FAIL or UNKNOWN. A failure returns to Velma once.
-6. **Scooby (evidence reviewer)**, agent: may object, cannot approve what the script rejected.
-7. **Ship**, script: runs the gate again, opens the pull request with the evidence and merges it, only after PASS.
+1. **The clue.** Phantom (case presenter) reads the case and describes the fault in two sentences.
+2. **It happens again.** Shaggy (tester) reproduces the failure. If nothing is broken, the case ends here.
+3. **The culprit.** Velma (investigator) finds the root cause. She edits nothing.
+4. **The fix.** Daphne (developer) writes the smallest repair, in the application code only.
+5. **Try it all again.** Shaggy (tester) runs every check on the old and the new version. The bug must be gone and nothing that worked may break. If it fails, the case returns to Velma once.
+6. **The evidence.** Scooby (evidence reviewer) looks for tricks the checks cannot see. He may object, but he cannot approve a failed fix.
+7. **Case closed.** Ship checks everything once more, opens a pull request with the evidence and merges it.
 
-**Fred (team lead)** leads the squad in the local factory. On Islo, the Line itself does his part and keeps the order.
+On Islo the Line itself does the job of **Fred (team lead)**: it keeps the order. You can start the Line by hand or on a schedule. The same squad also runs locally, led by Fred, with a live dashboard and a STOP button.
 
-It runs in two places: as the Islo Line `mystery-repair`, started by hand or by a schedule, and as a local controller with a live dashboard and a STOP button that ended a live run in under one second.
+**Can the squad be fooled?** We scripted five tricks, such as swapping the tests or only claiming "fixed". All five were caught.
 
 ## Challenges
-The first Islo run failed while installing Python tools, before any repair; we fixed the setup. In a later run the platform cut off the review stage before it saved its answer. The Line did not guess: it waited, and merged only after we asked for a second review and that review passed.
+**A false start.** Our first Islo run stopped while installing Python tools, before any repair. We fixed the setup, and the next four runs all ended with a merged fix.
 
-The tests run in the same process as the candidate code, so tests alone cannot stop deliberately malicious code. The 137 tests do not cover every bug: a deposit or withdrawal for an unknown account still raises the wrong error type.
+**A lost answer.** In one run the platform cut off Scooby's review before it was saved. The Line did not guess. It waited, we asked for a second review, and only then did it merge.
 
-The four missing safeguards were known and documented in advance, and we chose a seed whose cases need different repairs. The Islo runs repair the same four safeguards again, on a separate branch. The bank, tests, agent roles, controller and first dashboard were built earlier the same day. The Islo Line, all the merged repairs, the new dashboard look and the video were made during the hackathon.
+**What we are honest about.** The four weak spots are the same ones on Islo and in the local factory, repaired on two separate branches. We picked cases that need different repairs. The 137 checks do not catch everything: a deposit or withdrawal for an unknown account still gives the wrong error type. The checks run in the same process as the repaired code, so they are no defense against deliberately malicious code. The bank, its tests, the agent roles, the local controller and a first dashboard were built earlier the same day. The Islo Line, all eight repairs, the new dashboard design and the video were made during the hackathon.
 
 ## What's next
-Start the Line whenever a pull request opens. Run candidate code in a separate container, so it cannot touch the test process. Point the squad at a real open-source project with a trusted test suite.
+- Wake the squad whenever a pull request opens, not only by hand or on a schedule.
+- Run each repaired version in its own sealed container.
+- Take the first case outside our demo bank: a real open-source project with a good test suite.
+
+## Featured Line
+One bug in, one tested and merged fix out. Seven steps: the clue, the reproduction, the culprit, the fix, the full retest, the evidence review and the merge. It works like a real investigation: every step needs the evidence of the step before. It ran on schedule from clue to merge with zero clicks, for about 48 cents per merged fix.
 
 ## Pull requests
-- https://github.com/mkors-eng/scooby-debug/pull/1 Repair invalid_amount-03
-- https://github.com/mkors-eng/scooby-debug/pull/2 Repair unknown_account-14
-- https://github.com/mkors-eng/scooby-debug/pull/3 Repair insufficient_funds-04
-- https://github.com/mkors-eng/scooby-debug/pull/4 Repair repeat_operation-09
-- https://github.com/mkors-eng/scooby-debug/pull/5 Islo repair repeat_operation-09
-- https://github.com/mkors-eng/scooby-debug/pull/6 Islo repair invalid_amount-03
-- https://github.com/mkors-eng/scooby-debug/pull/7 Islo repair unknown_account-14
-- https://github.com/mkors-eng/scooby-debug/pull/8 Islo repair insufficient_funds-04
+- https://github.com/mkors-eng/scooby-debug/pull/1 Local factory: invalid amounts closed
+- https://github.com/mkors-eng/scooby-debug/pull/2 Local factory: unknown accounts closed
+- https://github.com/mkors-eng/scooby-debug/pull/3 Local factory: missing funds closed
+- https://github.com/mkors-eng/scooby-debug/pull/4 Local factory: repeated operations closed
+- https://github.com/mkors-eng/scooby-debug/pull/5 Islo Line: repeated operations closed
+- https://github.com/mkors-eng/scooby-debug/pull/6 Islo Line: invalid amounts closed
+- https://github.com/mkors-eng/scooby-debug/pull/7 Islo Line: unknown accounts closed
+- https://github.com/mkors-eng/scooby-debug/pull/8 Islo Line: missing funds closed
