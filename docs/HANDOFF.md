@@ -12,8 +12,11 @@ The dashboard (`factory/dashboard.py`) is merged.
 | Seed 1, `invalid_amount-11` | PASS, merged in 95 s, full suite 73 to 89 of 137, none lost |
 | Seed 4, `--count 3` | `unknown_account-03` PASS and merged in 97 s; `unknown_account-07` nothing to repair; STOP during `repeat_operation-04`, all processes gone and nothing merged after it, 0.8 s |
 | Seed 8, START and STOP from the dashboard | Stopped in 0.6 s, nothing merged |
+| Event run, 16:50 to 16:57: seed 46 with `--count 3`, then seed 5, both with `--publish` | 4 of 4 PASS, pull requests 1 to 4 merged into `release/demo`, full suite 73 to 137 of 137, 7 min 19 s |
 
 These runs and their records are on local branches `test/controller-1` and `test/controller-2`, which contain repairs: same rule as `rehearsal/*`.
+
+`release/demo` now holds the repaired bank. Known gap the 137 tests do not cover: a deposit or withdrawal for an unknown account raises `KeyError`, but the contract asks for `ValueError`.
 
 ## Using it at the event
     git checkout -b release/demo prep/bank-baseline
@@ -22,7 +25,7 @@ These runs and their records are on local branches `test/controller-1` and `test
 Stop with `touch runs/STOP` from another terminal, or Ctrl-C.
 
 - It merges into the checked-out branch and refuses `main`. Do not edit tracked files or switch branches during a run: it then refuses to merge.
-- `--publish` turns every merged repair into a merged GitHub pull request with its evidence. Push the branch first: `git push -u origin release/demo`. Tested only against a fake GitHub so far.
+- `--publish` turns every merged repair into a merged GitHub pull request with its evidence. Push the branch first: `git push -u origin release/demo`. Used for pull requests 1 to 4.
 - A handled STOP file moves into the run's folder. One left from before blocks a start; remove it with `rm runs/STOP`.
 - Keep `worktrees/` until the demo is over: the verdict of a finished run needs it.
 - Exit codes: 0 done, 1 failed, 2 unknown, 3 refused, 4 stopped.
