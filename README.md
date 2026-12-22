@@ -1,19 +1,26 @@
-# Scooby-Debug | Hackathon starter
-This is a preparation kit, NOT a completed application or a working autonomous factory.
+# Scooby-Debug
+An autonomous repair loop in which no agent's word counts as proof. Built for the Autonomous Engineering Hack Night. All bank data is fictional.
 
-## Tonight
-1. Extract archive; create a new private personal GitHub repository (not an employer repo).
-2. Install/check Git, Python 3.11+, Claude Code and GitHub authentication. Optionally Node 22+ if choosing React.
-3. Run `python3 scripts/preflight.py` and `python3 scripts/generate_scenarios.py`.
-4. Read docs/HACKATHON.md and docs/ARCHITECTURE.md. Review prompts and agent permissions.
-5. `git init -b main`, `git add .`, `git commit -m "Prepare factory scaffold"`. Connect your own remote and push. Do not commit credentials.
-6. Ask organizers whether prepared scaffolding is allowed and how their Islo environment handles deployments and CI. If prohibited, recreate only permitted pieces onsite.
+A seeded script picks a scenario. Agents reproduce the failure, diagnose it and patch a disposable copy. A separate script decides PASS, FAIL or UNKNOWN from recorded evidence.
 
-## At the event
-Open the repo with `claude`. Paste prompts/01-build.md. Then follow prompts/02-run.md and prompts/03-deploy.md. These are implementation instructions, not executable automation. The real factory, tests, dashboard and deployment must be built and tested onsite.
+## Why trust the result
+- The agent that writes code cannot edit tests or run them. A hook blocks it.
+- The test runner refuses to run if the tests, scripts or rules differ from the commit.
+- Candidate code runs without network access and cannot write outside a temporary folder.
+- The verdict checks hashes of the code and the evidence. A later change gives UNKNOWN.
+- A repair must reproduce the failure first, then pass that case and every case that passed before.
 
-## Design choice
-Python + pytest + Streamlit for the shortest path; use React only if the team already has a working starter. All bank data fictional. All challenges in a disposable local sandbox. No public traffic generation, real accounts or credentials.
+Limits: tests cover 128 scenarios, not every bug, and separation is by policy within one macOS account. See docs/ARCHITECTURE.md.
 
-Official event: https://luma.com/yg5azkns
-Claude Code: https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/hooks ; https://code.claude.com/docs/en/permissions
+## Status
+| Part | State |
+|---|---|
+| Bank v0.1, 137 tests, runner, verdict, six agents | Working; baseline in reports/baseline_v0.1.md |
+| Controller, automatic merge, STOP | Not built yet |
+| Dashboard, deployment | Not built yet |
+
+## Try it
+    PYTHONPATH=src python3 -B -m pytest tests -p no:cacheprovider
+    python3 scripts/check_controls.py
+
+The first command shows 64 failures on the v0.1 baseline: four safeguards it openly does not implement, 16 scenarios each. To run a repair, see prompts/02-run.md.

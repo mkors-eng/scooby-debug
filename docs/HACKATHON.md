@@ -1,14 +1,18 @@
 # Run of show (Israel local time, Dec 22)
-16:00 check environment, accounts, credits, organizer rules.
-16:15 guided build: learn Islo environment and actual judging/deploy requirements.
-16:45–17:40 controller: prompts/01-build.md. The bank, tests and agents already exist; get one real case repaired and merged. Fallback: prompts/02-run.md.
-17:40–18:00 dashboard: prompts/04-ui.md and docs/mockup.html.
-18:00–18:25 deploy: prompts/03-deploy.md; run smoke and stop tests.
-18:25–18:45 buffer and rehearse prompts/05-pitch.md. Code freeze 18:45. Demo 19:00 (3 min).
-If behind: remove animations, extra agents, extra cases, React, then live rerun. Keep actual evidence, gate and deployment. Never fake a successful run.
+Source: the organizer's announcement of Dec 21, which replaced the agenda in the event description. Bring an ID for building security.
 
-Ask host: Is prepared generic scaffold allowed? Can a baseline be brought? Is Islo required? How exactly do merge/deploy count? What isolation/runtime tools are provided? Can a completed run be shown if live generation exceeds 3 minutes?
+| Time | Organizer | Us |
+|---|---|---|
+| 16:00 | Doors open | Set up, log in to Islo, ask docs/ORGANIZER_QUESTIONS.md |
+| 16:30 | Hack brief, arrive before this | Note the judging and deployment rules |
+| 16:50 | Hack starts | Claude Code: prompts/01-build.md. Codex: prompts/06-codex-dashboard.md |
+| 17:35 | | Checkpoint: one real case repaired and merged by the controller. If not, switch to prompts/02-run.md |
+| 17:40 | | Merge the dashboard, connect it to real events |
+| 18:00 | | Deploy: prompts/03-deploy.md, then smoke and STOP tests |
+| 18:15 | | Record a run, fill in README.md and prompts/05-pitch.md. No new features |
+| 18:30 | Hack ends | Everything merged and deployed |
+| 19:00 | Winners announced, then winner presentations | Pitch ready |
 
-Team up to 3: A controller/runtime, B bank + independent contract checks, C UI + deployment/pitch. Solo: sequential priorities above.
+Only merged, deployed work counts. Judges give extra weight to how well the loop proves its own work. They may look at the repository without us, so README.md must explain the proof.
 
-3-minute pitch: 0:00–0:25 problem and hook; 0:25–1:05 failing scenario; 1:05–1:50 actual agent patch and diff; 1:50–2:30 independent before/after evidence and deployed commit; 2:30–3:00 limits and lessons. Use recorded real run evidence if live repair takes too long. Say whether run is live or historical.
+If behind, drop in this order: extra cases, visual polish, live rerun. Keep real evidence, the gate and deployment. Never fake a successful run.
