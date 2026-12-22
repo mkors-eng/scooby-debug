@@ -1,1 +1,4 @@
 128 synthetic input fixtures across eight ordinary functional categories. These are not 128 distinct bugs, not executed tests, and not attack payloads. Implement category-specific operation sequences and independent expected-value assertions onsite from ACCEPTANCE.md. For repeat_operation, perform the same ordinary operation ID twice; for history_consistency, inspect records after a normal successful operation. Do not permit arbitrary commands from catalog data. Randomize case order with recorded seed. Keep fixtures and expected checks outside developer write access.
+
+## Deposit target account
+A deposit credits the account named in `destination` (`B` in every deposit fixture) by `amount_cents`, exactly once. `source` is ignored: the account it names must not change, because deposited money comes from outside the bank. This applies to every case with category `deposit`; `credit_exactly_once` refers to the `destination` account.
