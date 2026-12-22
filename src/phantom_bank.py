@@ -4,7 +4,7 @@ Fictional accounts and synthetic data only. All amounts are integer cents.
 
 v0.1 covers the happy path: it carries out each operation as requested and
 records it. Not implemented yet: request validation (amounts, accounts,
-available funds) and detection of repeated operation IDs.
+available funds).
 """
 
 
@@ -17,6 +17,7 @@ class Bank:
         """Restore the opening balances and clear the history."""
         self._balances = dict(self._initial)
         self._history = []
+        self._operation_ids = set()
 
     def balances(self):
         return dict(self._balances)
@@ -25,14 +26,20 @@ class Bank:
         return [dict(record) for record in self._history]
 
     def deposit(self, operation_id, account, amount_cents):
+        if operation_id in self._operation_ids:
+            return
         self._balances[account] += amount_cents
         self._record(operation_id, "deposit", None, account, amount_cents)
 
     def withdraw(self, operation_id, account, amount_cents):
+        if operation_id in self._operation_ids:
+            return
         self._balances[account] -= amount_cents
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
     def transfer(self, operation_id, source, destination, amount_cents):
+        if operation_id in self._operation_ids:
+            return
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
@@ -45,3 +52,4 @@ class Bank:
             "destination": destination,
             "amount_cents": amount_cents,
         })
+        self._operation_ids.add(operation_id)
