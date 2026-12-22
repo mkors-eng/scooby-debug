@@ -1,13 +1,13 @@
 # Submission
 **Team:** Mystery Inc. · **Members:** Mark Korshever (GitHub mkors-eng), Product; Evgenia Gimelshtein, Product
 **Project:** Scooby-Debug
-**Tagline:** The Scooby squad closes weak spots in code. Automatic tests, not AI, decide what ships.
+**Tagline:** A detective squad on Islo that finds the cause of a bug, repairs it and delivers a tested fix.
 **Repository:** https://github.com/mkors-eng/scooby-debug
 **Promoted Line:** mystery-repair · **Theme:** midnight, accent #bce85d
 
 ## Pitches
-- **Demo:** One squad takes a broken bank from 73 to 137 of 137 passing tests in 7 min 19 s, and no human steps in while it runs. Then five scripted cheats try to fool the gate. One even replaces the judge. All five are rejected.
-- **Line:** The agent that writes the patch cannot judge it. A script read from the trusted release branch reproduces the failure, tests the repair and alone decides whether it ships. Scooby (evidence reviewer) can stop a run but cannot approve one. An unclear result counts as no.
+- **Demo:** A bank pays out 37 cents it does not have. Follow the Scooby squad through a real Islo run: the clue, the culprit, a four-line fix, 137 of 137 checks green, case closed. Then five tricksters try to fool the squad, and all five are caught.
+- **Line:** mystery-repair takes one bug from clue to merged fix in seven steps: Phantom presents it, Shaggy reproduces it, Velma finds the cause, Daphne repairs it, Shaggy retests everything, Scooby reviews the evidence, Ship merges. It started on schedule and merged a fix with zero clicks. If anything is unclear, nothing ships.
 - **Factory:** 8 verified repairs merged as 8 pull requests: 4 by the local factory in 7 min 19 s and 4 by the Islo Line. No passing test was lost. Islo: 4 of 5 runs succeeded, about $0.48 per merged pull request, failed runs included.
 
 ## Description
@@ -15,7 +15,7 @@ Software faces more cyber risk every day, and weak spots do not wait. When an AI
 
 Scooby-Debug is a repair factory run by one squad of agents. Fred (team lead) plans and delegates. Phantom (case presenter) describes the fault. Shaggy (tester) reproduces it and runs the checks. Velma (investigator) finds the root cause. Daphne (developer) fixes the code. Scooby (evidence reviewer) may object, but cannot approve.
 
-The decision belongs to automatic tests, run and compared by a script that no agent can change. The failure must be reproduced first. The repair must pass that case without losing any test that passed before, and it may change only application code. Missing, changed or unclear evidence means no merge.
+Every fix has to earn its merge. The failure must be reproduced first. The repair must pass that case without losing any test that passed before, and it may change only application code. Missing, changed or unclear evidence means no merge.
 
 The squad works on a small fictional bank whose version 0.1 openly lacks four safeguards: checks on amounts, accounts and available funds, and detection of repeated operations.
 

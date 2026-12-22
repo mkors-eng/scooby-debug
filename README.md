@@ -1,7 +1,7 @@
 # Scooby-Debug
 An autonomous repair loop in which no agent's word counts as proof. Built for the Autonomous Engineering Hack Night. All bank data is fictional.
 
-Software faces more cyber risk every day. The Scooby squad repairs a weak spot in the code and shows the evidence. A script picks the case. Automatic tests, not AI, decide: PASS, FAIL or UNKNOWN.
+Software faces more cyber risk every day. The Scooby squad repairs a weak spot in the code and shows the evidence. Every fix is tested before it is merged.
 
 ## The Scooby squad
 | Agent (role) | Job |
@@ -13,7 +13,7 @@ Software faces more cyber risk every day. The Scooby squad repairs a weak spot i
 | **Daphne** (developer) | fixes the code |
 | **Scooby** (evidence reviewer) | may object, cannot approve |
 
-The gate is a script and makes the decision. On Islo, the Line itself does Fred's part and both Shaggy stages are scripts.
+Every fix must pass the merge check. On Islo, the Line itself does Fred's part and both Shaggy stages are scripts.
 
 ## Why trust the result
 - The agent that writes code cannot edit tests or run them. A hook blocks it.
