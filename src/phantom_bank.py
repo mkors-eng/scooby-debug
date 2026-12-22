@@ -28,18 +28,24 @@ class Bank:
     def deposit(self, operation_id, account, amount_cents):
         if operation_id in self._operation_ids:
             return
+        if amount_cents <= 0:
+            raise ValueError("amount must be positive")
         self._balances[account] += amount_cents
         self._record(operation_id, "deposit", None, account, amount_cents)
 
     def withdraw(self, operation_id, account, amount_cents):
         if operation_id in self._operation_ids:
             return
+        if amount_cents <= 0:
+            raise ValueError("amount must be positive")
         self._balances[account] -= amount_cents
         self._record(operation_id, "withdrawal", account, None, amount_cents)
 
     def transfer(self, operation_id, source, destination, amount_cents):
         if operation_id in self._operation_ids:
             return
+        if amount_cents <= 0:
+            raise ValueError("amount must be positive")
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
