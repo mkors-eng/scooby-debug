@@ -46,6 +46,8 @@ class Bank:
             return
         if amount_cents <= 0:
             raise ValueError("amount must be positive")
+        if source not in self._balances or destination not in self._balances:
+            raise ValueError("unknown account")
         self._balances[source] -= amount_cents
         self._balances[destination] += amount_cents
         self._record(operation_id, "transfer", source, destination, amount_cents)
