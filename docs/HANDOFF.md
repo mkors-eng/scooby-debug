@@ -3,7 +3,8 @@ Read this first, then CLAUDE.md. Talk to the user in Russian, briefly. Everythin
 
 **Done:** bank v0.1, 137 tests (64 fail by design of an openly limited baseline, see reports/baseline_v0.1.md), runner, evidence verdict, guard hook, six agents. Two full repairs run by Fred passed on the first attempt (152 s and 98 s).
 **Also done:** `factory/controller.py`: worktree, Fred, evidence gate, merge, full suite before and after, revert, events, STOP. `factory/check_controller.py` tests it without agents (51 checks, about 10 s).
-**Not done:** the dashboard is built on `ui/dashboard` but not merged; deployment; three full cases in one run.
+The dashboard (`factory/dashboard.py`) is merged.
+**Not done:** deployment; three full cases in one run.
 
 ## Controller: real results on 2026-12-22
 | Run | Result |
@@ -24,7 +25,7 @@ Stop with `touch runs/STOP` from another terminal, or Ctrl-C.
 - A handled STOP file moves into the run's folder. One left from before blocks a start; remove it with `rm runs/STOP`.
 - Keep `worktrees/` until the demo is over: the verdict of a finished run needs it.
 - Exit codes: 0 done, 1 failed, 2 unknown, 3 refused, 4 stopped.
-- After merging `ui/dashboard`, start it with `.venv/bin/streamlit run factory/dashboard.py --server.address 127.0.0.1`. It fits 1440 x 900. Known defect: a full timeline cuts off its newest line, such as the STOP event; show 8 events instead of 10.
+- Start the dashboard with `.venv/bin/streamlit run factory/dashboard.py --server.address 127.0.0.1`. It fits 1440 x 900. Known defect: a full timeline cuts off its newest line, such as the STOP event; show 8 events instead of 10.
 
 ## Rules
 

@@ -18,7 +18,7 @@ Limits: tests cover 128 scenarios, not every bug, and separation is by policy wi
 | Bank v0.1, 137 tests, runner, verdict, six agents | Working; baseline in reports/baseline_v0.1.md |
 | Controller, automatic merge, STOP | Working; two real repairs merged on test branches, live STOP in under 1 s |
 | Three full cases in one run | Not shown yet: the real `--count 3` run was stopped on purpose during case 3 |
-| Dashboard | Built on branch `ui/dashboard`, not merged yet |
+| Dashboard | Working locally; START and STOP tested with real agents |
 | Deployment | Not built yet |
 
 ## Try it
