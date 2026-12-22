@@ -1,0 +1,10 @@
+{"timestamp": "2000-01-01T00:00:00+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "controller", "stage": "select", "status": "pass", "summary": "Seed 0 selected sample-00", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:05+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "phantom", "stage": "describe", "status": "pass", "summary": "Add two numbers", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:10+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "shaggy", "stage": "before", "status": "running", "summary": "Running the before phase", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:15+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "shaggy", "stage": "before", "status": "fail", "summary": "1 of 3 tests failed", "artifact_ref": "sample-00-before/result.json"}
+{"timestamp": "2000-01-01T00:00:20+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "velma", "stage": "diagnose", "status": "pass", "summary": "Subtracts instead of adds", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:25+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "daphne", "stage": "patch", "status": "pass", "summary": "Patched one file", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:30+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "shaggy", "stage": "after", "status": "pass", "summary": "3 of 3 tests passed", "artifact_ref": "sample-00-after/result.json"}
+{"timestamp": "2000-01-01T00:00:35+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "scooby", "stage": "review", "status": "pass", "summary": "Evidence supports PASS", "artifact_ref": null}
+{"timestamp": "2000-01-01T00:00:40+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "controller", "stage": "gate", "status": "pass", "summary": "VERDICT: PASS", "artifact_ref": "sample-00-after/candidate.diff"}
+{"timestamp": "2000-01-01T00:00:45+00:00", "run_id": "sample-run", "case_id": "sample-00", "agent": "controller", "stage": "merge", "status": "pass", "summary": "Merged 0000000", "artifact_ref": "0000000"}

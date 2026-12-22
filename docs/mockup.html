@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scooby-Debug dashboard mockup (sample data)</title>
+<style>
+:root { --bg:#101412; --panel:#202923; --line:#35423a; --ok:#B9F34B; --warn:#FF914D; --ghost:#A78BFA; --text:#F4EFDF; --dim:#A9B3A6; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--bg); color:var(--text); font:16px/1.4 Inter,system-ui,sans-serif; min-height:100vh; padding:20px 24px; display:grid; grid-template-rows:auto auto auto 1fr auto; gap:14px; }
+h1,h2 { font-family:"Space Grotesk",Inter,system-ui,sans-serif; }
+h1 { font-size:28px; letter-spacing:.02em; }
+h2 { font-size:15px; color:var(--dim); font-weight:600; margin-bottom:12px; }
+code,pre,.mono { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; }
+.sample { background:var(--warn); color:#101412; font-weight:700; text-align:center; padding:5px; border-radius:6px; font-size:14px; }
+header { display:flex; align-items:center; gap:20px; }
+header .meta { color:var(--dim); }
+header .state { margin-left:auto; color:var(--ok); font-weight:700; font-size:18px; }
+button { font:700 16px Inter,system-ui,sans-serif; padding:10px 22px; border-radius:8px; border:2px solid var(--ok); background:var(--ok); color:#101412; cursor:pointer; }
+button.stop { background:transparent; border-color:var(--warn); color:var(--warn); }
+button:focus-visible { outline:3px solid var(--text); outline-offset:2px; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; min-width:0; }
+.stats .panel { display:flex; align-items:baseline; gap:12px; padding:12px 16px; }
+.stats b { font:700 30px "Space Grotesk",Inter,sans-serif; }
+.stats span { color:var(--dim); }
+.mid { display:grid; grid-template-columns:300px 1fr 400px; gap:14px; }
+ul,ol { list-style:none; padding:0; }
+.crew li { display:grid; grid-template-columns:1fr auto; padding:8px 0; border-top:1px solid var(--line); }
+.crew li:first-child, .time li:first-child { border-top:0; }
+.crew small { grid-column:1; color:var(--dim); font-size:14px; }
+.ok { color:var(--ok); } .bad { color:var(--warn); } .ghost { color:var(--ghost); } .dim { color:var(--dim); }
+.time li { display:grid; grid-template-columns:64px 84px 1fr; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
+.time .mono { color:var(--dim); font-size:14px; padding-top:2px; }
+.proof { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.proof div { border:1px solid var(--line); border-radius:8px; padding:12px; }
+.proof strong { display:block; font:700 26px "Space Grotesk",Inter,sans-serif; margin:2px 0; }
+.verdict { margin-top:12px; border:2px solid var(--ok); border-radius:8px; padding:12px; }
+.verdict strong { color:var(--ok); font:700 24px "Space Grotesk",Inter,sans-serif; }
+.bottom { display:grid; grid-template-columns:1fr 400px; gap:14px; }
+pre { font-size:15px; line-height:1.5; overflow-x:auto; }
+dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; } dt { color:var(--dim); } dd { margin:0; }
+@media (max-width:1100px) { .mid,.bottom { grid-template-columns:1fr; } .stats { grid-template-columns:1fr 1fr; } header { flex-wrap:wrap; } }
+</style>
+</head>
+<body>
+<p class="sample">DESIGN MOCKUP: every value on this page is invented sample data, not a result</p>
+<header>
+  <h1>SCOOBY.DEBUG</h1>
+  <span class="meta">Case 001: Phantom Bank &nbsp; v0.1</span>
+  <span class="state">VERIFIED</span>
+  <button type="button">START</button>
+  <button type="button" class="stop">STOP</button>
+</header>
+<section class="stats" aria-label="Totals">
+  <div class="panel"><b>0</b><span>scenarios checked</span></div>
+  <div class="panel"><b>0</b><span>cases fixed</span></div>
+  <div class="panel"><b>0 / 0</b><span>tests passed</span></div>
+  <div class="panel"><b>0</b><span>human interventions</span></div>
+</section>
+<section class="mid">
+  <div class="panel"><h2>The crew</h2>
+    <ul class="crew">
+      <li>Fred <span class="ok">pass</span><small>Coordinates</small></li>
+      <li><span class="ghost">Phantom</span> <span class="ok">pass</span><small>Describes the case</small></li>
+      <li>Shaggy <span class="ok">pass</span><small>Runs the tests</small></li>
+      <li>Velma <span class="ok">pass</span><small>Finds the cause</small></li>
+      <li>Daphne <span class="ok">pass</span><small>Writes the patch</small></li>
+      <li>Scooby <span class="ok">pass</span><small>Reviews the evidence</small></li>
+    </ul>
+  </div>
+  <div class="panel"><h2>Incident timeline</h2>
+    <ol class="time">
+      <li><span class="mono">00:00</span><span class="ghost">Phantom</span><span>Case sample-00: add two numbers</span></li>
+      <li><span class="mono">00:00</span><span>Shaggy</span><span class="bad">Before run failed: 1 test</span></li>
+      <li><span class="mono">00:00</span><span>Velma</span><span>Cause: subtracts instead of adds, sample.py line 2</span></li>
+      <li><span class="mono">00:00</span><span>Daphne</span><span>Patched one file</span></li>
+      <li><span class="mono">00:00</span><span>Shaggy</span><span class="ok">After run passed</span></li>
+      <li><span class="mono">00:00</span><span>Scooby</span><span>Evidence supports PASS</span></li>
+      <li><span class="mono">00:00</span><span>Gate</span><span class="ok">PASS, hashes match</span></li>
+    </ol>
+  </div>
+  <div class="panel"><h2>Independent checks</h2>
+    <div class="proof">
+      <div>Before<strong class="bad">FAIL</strong><span class="dim">0 passed, 0 failed<br>exit code 1</span></div>
+      <div>After<strong class="ok">PASS</strong><span class="dim">0 passed, 0 failed<br>exit code 0</span></div>
+    </div>
+    <div class="verdict"><strong>VERDICT: PASS</strong><br>Decided by a script from the recorded evidence, not by an agent</div>
+  </div>
+</section>
+<section class="bottom">
+  <div class="panel"><h2>Actual diff</h2>
+<pre><span class="dim">--- a/src/sample.py
++++ b/src/sample.py</span>
+ def add(a, b):
+<span class="bad">-    return a - b</span>
+<span class="ok">+    return a + b</span></pre>
+  </div>
+  <div class="panel"><h2>Release evidence</h2>
+    <dl><dt>Candidate</dt><dd class="mono">sample-candidate</dd><dt>Commit</dt><dd class="mono">0000000</dd><dt>Merged</dt><dd>&ndash;</dd><dt>Deployed</dt><dd>&ndash;</dd></dl>
+  </div>
+</section>
+</body>
+</html>

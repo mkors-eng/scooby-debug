@@ -1,0 +1,15 @@
+{
+  "run_id": "sample-00-before",
+  "case_id": "sample-00",
+  "candidate": "sample",
+  "phase": "before",
+  "outcome": "fail",
+  "exit_code": 1,
+  "timed_out": false,
+  "counts": {
+    "total": 3,
+    "failed": 1,
+    "skipped": 0
+  },
+  "started_at": "2000-01-01T00:00:00+00:00"
+}

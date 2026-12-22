@@ -1,19 +1,53 @@
-# Scooby-Debug | Hackathon starter
-This is a preparation kit, NOT a completed application or a working autonomous factory.
+# Scooby-Debug
+An autonomous repair loop in which no agent's word counts as proof. Built for the Autonomous Engineering Hack Night. All bank data is fictional.
 
-## Tonight
-1. Extract archive; create a new private personal GitHub repository (not an employer repo).
-2. Install/check Git, Python 3.11+, Claude Code and GitHub authentication. Optionally Node 22+ if choosing React.
-3. Run `python3 scripts/preflight.py` and `python3 scripts/generate_scenarios.py`.
-4. Read docs/HACKATHON.md and docs/ARCHITECTURE.md. Review prompts and agent permissions.
-5. `git init -b main`, `git add .`, `git commit -m "Prepare factory scaffold"`. Connect your own remote and push. Do not commit credentials.
-6. Ask organizers whether prepared scaffolding is allowed and how their Islo environment handles deployments and CI. If prohibited, recreate only permitted pieces onsite.
+Software faces more cyber risk every day. The Scooby squad repairs a weak spot in the code and shows the evidence. Every fix is tested before it is merged.
 
-## At the event
-Open the repo with `claude`. Paste prompts/01-build.md. Then follow prompts/02-run.md and prompts/03-deploy.md. These are implementation instructions, not executable automation. The real factory, tests, dashboard and deployment must be built and tested onsite.
+## The Scooby squad
+| Agent (role) | Job |
+|---|---|
+| **Fred** (team lead) | plans and delegates |
+| **Phantom** (case presenter) | describes the fault |
+| **Shaggy** (tester) | reproduces it and runs the checks |
+| **Velma** (investigator) | finds the root cause |
+| **Daphne** (developer) | fixes the code |
+| **Scooby** (evidence reviewer) | may object, cannot approve |
 
-## Design choice
-Python + pytest + Streamlit for the shortest path; use React only if the team already has a working starter. All bank data fictional. All challenges in a disposable local sandbox. No public traffic generation, real accounts or credentials.
+Every fix must pass the merge check. On Islo, the Line itself does Fred's part and both Shaggy stages are scripts.
 
-Official event: https://luma.com/yg5azkns
-Claude Code: https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/hooks ; https://code.claude.com/docs/en/permissions
+## Why trust the result
+- The agent that writes code cannot edit tests or run them. A hook blocks it.
+- The test runner refuses to run if the tests, scripts or rules differ from the commit.
+- Candidate code runs without network access and cannot write outside a temporary folder.
+- The verdict checks hashes of the code and the evidence. A later change gives UNKNOWN.
+- A repair must reproduce the failure first, then pass that case and every case that passed before.
+
+Limits: tests cover 128 scenarios, not every bug, and separation is by policy within one macOS account. See docs/ARCHITECTURE.md.
+
+## Results, Dec 22 2026
+Local run, 16:50:00 to 16:57:19, no human action while it ran:
+
+| Pull request | Repaired case | Full suite passed |
+|---|---|---|
+| #1 | invalid_amount-03 | 73 to 89 of 137 |
+| #2 | unknown_account-14 | 89 to 105 |
+| #3 | insufficient_funds-04 | 105 to 121 |
+| #4 | repeat_operation-09 | 121 to 137 |
+
+The Islo Line `mystery-repair` repaired four of the same safeguards again, from the v0.1 baseline into `release/islo`: pull requests #5 to #8, full suite 73 to 137 of 137. 4 of 5 Islo runs succeeded: the first failed while installing Python tools, before any repair. In the unknown_account-14 run the review stage was cut off by the platform, and we asked for one retry. The last run was started by a schedule, not by a person. Otherwise the Line is started by hand.
+
+The bank is fictional and its four missing safeguards were known and documented in advance. Known gap: a deposit or withdrawal for an unknown account raises `KeyError` instead of `ValueError`; the 137 tests do not cover it. A live STOP ended a run in under 1 second. Nothing is deployed to a server.
+
+## Try it
+    PYTHONPATH=src python3 -B -m pytest tests -p no:cacheprovider
+    python3 scripts/check_controls.py
+    python3 factory/check_controller.py
+
+On the v0.1 baseline (branch `prep/bank-baseline`) the first command shows 64 failures: four safeguards it openly does not implement, 16 scenarios each. On `release/demo` all 137 pass. The last command tests the controller with a scripted stand-in for the agents.
+
+Start a run on a release branch (never `main`), and stop it from another terminal:
+
+    python3 factory/controller.py --seed 1
+    touch runs/STOP
+
+To run a repair by hand, see prompts/02-run.md.

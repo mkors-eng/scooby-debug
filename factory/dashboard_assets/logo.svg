@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 88">
+<defs>
+<g id="title" fill-rule="evenodd" stroke-linejoin="round">
+<path d="M41 28Q18 24 24 33C61 39 49 76 10 71L8 55Q33 60 29 51C-6 47 6 5 43 12Z"/>
+<path d="M78 38C55 20 52 63 77 47L80 65C27 87 34 -1 80 21Z"/>
+<path id="o" d="M98 13C71 13 72 67 99 66C129 65 125 10 98 13M98 29C106 27 106 50 99 50C92 51 91 30 98 29"/>
+<use href="#o" transform="translate(39 -4)"/>
+<path d="M158 12C196 2 200 23 190 34C206 51 183 68 158 61ZM173 23V31Q186 24 173 23M173 41V50Q188 43 173 41"/>
+<path d="M190 13L207 10L212 26L221 8L236 14L218 39L217 65L199 63L203 39Z"/>
+<path d="M222 42L236 40L236 51L221 54Z"/>
+<path d="M237 12C286 4 285 70 239 67ZM253 29L254 51Q270 39 253 29"/>
+<use href="#o" transform="translate(212 2) scale(.84 1)"/>
+<use href="#o" transform="translate(245 6) scale(.84 1)"/>
+</g>
+</defs>
+<use href="#title" fill="#6d3699" stroke="#6d3699" stroke-width="10" y="6"/>
+<use href="#title" fill="#ff9026" stroke="#32184e" stroke-width="6"/>
+<use href="#title" fill="#ff992e" stroke="#ffda55" stroke-width="1.8"/>
+</svg>
