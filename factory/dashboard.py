@@ -1,5 +1,6 @@
 """Local, event-driven Scooby.Debug console."""
 
+import base64
 import json
 import os
 import re
@@ -17,10 +18,44 @@ CONTROLLER = ROOT / "factory/controller.py"
 RUNS = Path(os.environ.get("SCOOBY_RUNS", ROOT / "runs")).resolve()
 DASH = "–"
 CREW = {
-    "fred": "Coordinates", "phantom": "Describes the case",
-    "shaggy": "Runs the tests", "velma": "Finds the cause",
-    "daphne": "Writes the patch", "scooby": "Reviews the evidence",
+    "fred": "team lead: plans and delegates",
+    "phantom": "case presenter: describes the fault",
+    "shaggy": "tester: reproduces it and runs the checks",
+    "velma": "investigator: finds the root cause",
+    "daphne": "developer: fixes the code",
+    "scooby": "evidence reviewer: may object, cannot approve",
 }
+
+# Original miniature robot portraits. All paths share a 48 × 48 grid.
+PORTRAITS = {
+    "fred": ("#5adfff", "M8 20Q8 12 16 12H32Q40 12 40 20V32Q40 40 32 40H16Q8 40 8 32Z M22 12V6H26V12 M4 22H8V31H4Z M40 22H44V31H40Z",
+             "M13 18H35V30H13Z M19 34H29"),
+    "phantom": ("#bd9aff", "M7 41V23C7 0 41 0 41 23V41L32 36L24 42L16 36Z",
+                "M13 20Q24 15 35 20V30Q24 34 13 30Z"),
+    "shaggy": ("#a1eb65", "M9 21L7 11L16 14L23 4L27 13L39 8L38 20Q46 39 24 41Q3 40 9 21Z",
+               "M12 25A7 7 0 1 0 26 25A7 7 0 1 0 12 25M25 25A6 6 0 1 0 37 25A6 6 0 1 0 25 25M21 35H27"),
+    "velma": ("#ffb45d", "M6 25A18 18 0 0 1 42 25L44 34L34 36L30 41H18L14 36L4 34Z",
+              "M10 19H38V29L33 33H15L10 29Z M21 37H27"),
+    "daphne": ("#ff87c4", "M8 18L17 9H31L40 18V33L29 41H19L8 33Z M9 20L3 12V29L9 32 M39 20L45 12V29L39 32",
+               "M12 18L24 21L36 18V29L24 34L12 29Z"),
+    "scooby": ("#ffda73", "M7 20L13 10H35L41 20L38 35L24 43L10 35Z M12 13L7 4L5 17 M36 13L41 4L43 17",
+               "M11 19H37L34 31H14Z M20 35H28L24 38Z"),
+    "controller": ("#64ebce", "M24 3L43 11V24Q42 36 24 45Q6 36 5 24V11Z",
+                   "M24 9L37 15V24Q36 32 24 38Q12 32 11 24V15Z"),
+}
+
+
+def portrait(agent):
+    tint, shell, mask = PORTRAITS[agent]
+    lights = ('<path d="M17 23L22 28L31 18" fill="none" stroke="currentColor" stroke-width="3"/>'
+              if agent == "controller" else
+              '<path d="M19 24V27M30 24V27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" color="{tint}">'
+            f'<path d="{shell}" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>'
+            f'<path d="{mask}" fill="#081321" stroke="#081321" stroke-width="2" stroke-linejoin="round"/>'
+            f'{lights}</svg>')
+    encoded = base64.b64encode(svg.encode()).decode()
+    return f'<img alt="" src="data:image/svg+xml;base64,{encoded}">'
 
 
 def show(value):
@@ -76,16 +111,19 @@ def verdict(before, after, gate, sample):
             if summary == f"VERDICT: {value}" and (value != "PASS" or gate["status"] == "pass"):
                 return value, "Recorded sample gate. Hash evidence is unavailable."
         return DASH, "Waiting for the recorded sample gate."
-    if RUNS != ROOT / "runs":
-        return "UNKNOWN", "The verifier requires the project runs directory."
+    if RUNS.name != "runs":
+        return "UNKNOWN", "The verifier requires a runs directory."
+    # Load only this checkout's verifier, even for a read-only sibling run.
     check = subprocess.run(
-        [sys.executable, "-B", "scripts/verdict.py", "--before", before["run_id"],
-         "--after", after["run_id"]], cwd=ROOT, capture_output=True, text=True,
+        [sys.executable, "-B", "-c",
+         "import json, sys; from scripts.evidence import evaluate; "
+         "print(json.dumps(evaluate(*sys.argv[1:])))",
+         str(RUNS.parent), before["run_id"], after["run_id"]],
+        cwd=ROOT, capture_output=True, text=True,
     )
-    if check.returncode in (0, 1, 2) and check.stdout.startswith("VERDICT: "):
-        value, _, reason = check.stdout.partition("\nREASON: ")
-        return value.removeprefix("VERDICT: "), reason.strip()
-    return "UNKNOWN", "The evidence check could not finish."
+    if check.returncode:
+        return "UNKNOWN", "The evidence check could not finish."
+    return json.loads(check.stdout)
 
 
 def merge_commit(event):
@@ -157,15 +195,16 @@ def color(status):
     return "dim" if status in (None, DASH, "IDLE", "pending") else "ghost"
 
 
+def member(agent, role, events):
+    status = next((e["status"] for e in reversed(events) if e["agent"] == agent), None)
+    active = status == "running" and events[-1]["agent"] == agent
+    return (f'<div class="member{" active" if active else ""}">{portrait(agent)}'
+            f'<b>{agent.title()}</b><span class="badge {color(status)}">{show(status)}</span>'
+            f'<small>({role})</small></div>')
+
+
 def crew(events):
-    latest = {e["agent"]: e["status"] for e in events}
-    rows = []
-    for agent, role in CREW.items():
-        status = latest.get(agent)
-        tone = "ghost" if agent == "phantom" else ""
-        rows.append(f'<li><span class="{tone}">{agent.title()}</span>'
-                    f'<span class="{color(status)}">{show(status)}</span><small>{role}</small></li>')
-    return "".join(rows)
+    return "".join(member(agent, role, events) for agent, role in CREW.items())
 
 
 def timeline(events):
@@ -198,12 +237,19 @@ def diff(after):
         return DASH
     path = RUNS / after["run_id"] / "candidate.diff"
     lines = []
+    changes = []
     if not path.is_symlink():
         for line in read(path).splitlines():
             tone = "dim" if line.startswith(("---", "+++", "@@", "diff ", "index ")) else {
                 "+": "ok", "-": "bad"}.get(line[:1], "")
             lines.append(f'<span class="{tone}">{escape(line)}</span>')
-    return "\n".join(lines) or DASH
+            if tone in ("ok", "bad") or line.startswith("+++ "):
+                changes.append(lines[-1])
+    full = "\n".join(lines) or DASH
+    if not changes:
+        return f'<pre>{full}</pre>'
+    return ('<details><summary>Full diff</summary><pre>' + full
+            + '</pre></details><pre class="changes">' + "\n".join(changes) + '</pre>')
 
 
 def suite_score(folder, phase):
@@ -268,7 +314,7 @@ def worker():
     return Lock(), {}
 
 
-def controls(case, status, finished, sample):
+def controls(case, status, finished, sample, events):
     lock, jobs = worker()
     with lock:
         active = "child" in jobs and jobs["child"].poll() is None
@@ -276,11 +322,14 @@ def controls(case, status, finished, sample):
         st.html('<div class="sample">SAMPLE DATA</div>')
     header, seed_box, count_box, start, stop = st.columns([8, 1.7, 1.6, 1, 1], vertical_alignment="center")
     recorded = "RECORDED RUN" if finished and not active else ""
-    header.html(f'''<div class="brand"><b>SCOOBY<span class="ok">.</span>DEBUG</b>
+    header.html(f'''<div class="brand">{portrait("phantom")}<b>SCOOBY<span class="ok">.</span>DEBUG</b>
         <span class="dim">CASE {show(case)} &nbsp; v0.1</span>
-        <span>{recorded}</span><strong class="{color(status)}">{status}</strong></div>''')
+        <span class="record">{recorded}</span><strong class="{color(status)}">{status}</strong></div>''')
     local = RUNS == ROOT / "runs" and not sample
-    seed = seed_box.number_input("Seed", min_value=0, value=0, label_visibility="collapsed",
+    selection = next((e.get("summary") for e in events if e["stage"] == "select"), "")
+    recorded_seed = re.match(r"Seed (\d+) selected ", str(selection))
+    default_seed = int(recorded_seed[1]) if recorded_seed and not local else 0
+    seed = seed_box.number_input("Seed", min_value=0, value=default_seed, label_visibility="collapsed",
                                  key="seed", disabled=not local)
     count = count_box.number_input("Count", min_value=1, max_value=3, value=1,
                                    key="count", label_visibility="collapsed", disabled=not local)
@@ -323,7 +372,7 @@ def dashboard():
     commit = merge_commit(stages.get("merge", {}))
     deployed = stages.get("deploy", {}).get("status") == "pass"
     status, finished = state(last, value, commit, deployed)
-    controls(case, status, finished, sample)
+    controls(case, status, finished, sample, events)
 
     progress, merged = suite_progress(events, cases)
     stats = [
@@ -342,16 +391,18 @@ def dashboard():
     st.html(f'''<div class="board">
       <section class="stats" aria-label="Totals">{strip}</section>
       <section class="mid">
-        <div class="panel"><h2>The crew</h2><ul class="crew">{crew(events)}</ul></div>
+        <div class="panel"><h2>Scooby Squad</h2><div class="crew">{crew(events)}</div></div>
         <div class="panel"><h2>Incident timeline</h2><ol class="time">{timeline(events)}</ol></div>
-        <div class="panel"><h2>Independent checks</h2>
+        <div class="panel checks">
+          {member("controller", "script: makes the final decision", events)}
+          <h2>Independent checks</h2>
           <div class="proof">{proof("Before", before)}{proof("After", after)}</div>
           <div class="verdict {color(value)}"><strong>VERDICT: {show(value)}</strong>
           <div>{show(reason)}</div></div>
         </div>
       </section>
       <section class="bottom">
-        <div class="panel"><h2>Actual diff</h2><pre>{diff(after)}</pre></div>
+        <div class="panel patch"><h2>Git diff</h2>{diff(after)}</div>
         <div class="panel"><h2>Release evidence</h2><dl>{evidence}</dl></div>
       </section>
     </div>''')
