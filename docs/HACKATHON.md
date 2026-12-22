@@ -1,11 +1,10 @@
 # Run of show (Israel local time, Dec 22)
 16:00 check environment, accounts, credits, organizer rules.
 16:15 guided build: learn Islo environment and actual judging/deploy requirements.
-16:45–17:05 implement baseline + independent contract tests, run one failing case.
-17:05–17:40 implement bounded controller and agent runtime adapter; get one actual patch and verification.
-17:40–18:00 integrate minimal UI and actual event/diff evidence.
-18:00–18:25 merge/deploy through approved environment; run smoke and stop tests.
-18:25–18:45 buffer and rehearse. Code freeze 18:45. Demo 19:00 (3 min).
+16:45–17:40 controller: prompts/01-build.md. The bank, tests and agents already exist; get one real case repaired and merged. Fallback: prompts/02-run.md.
+17:40–18:00 dashboard: prompts/04-ui.md and docs/mockup.html.
+18:00–18:25 deploy: prompts/03-deploy.md; run smoke and stop tests.
+18:25–18:45 buffer and rehearse prompts/05-pitch.md. Code freeze 18:45. Demo 19:00 (3 min).
 If behind: remove animations, extra agents, extra cases, React, then live rerun. Keep actual evidence, gate and deployment. Never fake a successful run.
 
 Ask host: Is prepared generic scaffold allowed? Can a baseline be brought? Is Islo required? How exactly do merge/deploy count? What isolation/runtime tools are provided? Can a completed run be shown if live generation exceeds 3 minutes?
